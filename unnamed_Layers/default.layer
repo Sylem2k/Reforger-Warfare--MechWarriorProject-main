@@ -1,3 +1,12 @@
 Vehicle SampleMech1 : "{33D70479FF3498E0}Prefabs/Vehicles/Mech/Frames/Medium/SampleMech.et" {
- coords 4782.273 32.388 11093.959
+ coords 4762.039 31.447 11074.954
+}
+Vehicle Med_Mech_Base1 : "{464C756F1E1D8F1E}Prefabs/Vehicles/Mech/Frames/Medium/Med_Mech_Base.et" {
+ coords 4766.65 31.376 11072.217
+}
+Vehicle Heavy_Judiciar_Gun1 : "{B6F0C0A020260001}Prefabs/Vehicles/Mech/Frames/Heavy/Heavy_Judiciar_Gun.et" {
+ coords 4756.41 32.315 11078.867
+}
+Vehicle Assault_Gravemarch_Gun1 : "{B6F0C0A020260003}Prefabs/Vehicles/Mech/Frames/Assassult/Assault_Gravemarch_Gun.et" {
+ coords 4768.686 31.666 11066.001
 }
