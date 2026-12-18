@@ -22,6 +22,12 @@ Vehicle {
    m_fReticleAimDistance 1000
    m_iLocalAimTickMs 16
   }
+  CGS_PilotHUDComponent "{0413AAB5BCE147C8}" {
+   m_bEnabled 1
+   m_bReferenceLayout 1
+   m_bShowRadar 1
+   m_bShowStatus 1
+  }
   BFA_MechControllerComponent "{E501000000000008}" {
    MaxStartupTime 8
    m_sCrewStationId "DRIVER"
@@ -517,6 +523,9 @@ Vehicle {
    m_fMinSwapTime 1
   }
   BFA_MechMovementComponent "{E501000000000044}" {
+   m_bWalkerHipDrive 1
+   m_bWalkerHipWaistFollow 1
+   m_fWalkerHipWaistLimit 90
    m_aLegPairs {
     BFA_MechLegPair "{E501000000000045}" {
      m_sLeftLegSlotName "Leg_L1"
@@ -623,6 +632,13 @@ Vehicle {
    m_bV2GroundRelease 1
    m_fV2ReleaseHeight 1.2
    m_fV2ReleaseDelay 0.08
+  }
+  CGS_HipTwistComponent "{70DB40A98E8341BD}" {
+   m_sHipSlot "Hip"
+   m_aLegSlots {
+    "Leg_L1"
+    "Leg_R1"
+   }
   }
   CGS_TorsoTwistComponent "{E501000000000051}" {
    m_TorsoPivotPoint PointInfo "{C627000000050005}" {

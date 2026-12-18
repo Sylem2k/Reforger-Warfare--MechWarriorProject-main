@@ -13,6 +13,45 @@ modded class BFA_MechHUDDisplay
 	static const float RW_COMBAT_ROW_H = 45;
 
 	protected bool m_bRwCombatBuilt;
+	protected ImageWidget m_wDriveBG, m_wDriveRail, m_wDriveZero, m_wDriveLeg;
+	protected TextWidget m_wDriveLabel;
+
+	protected void RW_DriveDisplay(IEntity mech, string station, float x, float y)
+	{
+		BFA_MechMovementComponent drive = BFA_MechMovementComponent.Cast(mech.FindComponent(BFA_MechMovementComponent));
+		bool active = station == "DRIVER" && drive && drive.UsesIndependentWalkerHip();
+		Show(m_wDriveBG, active);
+		Show(m_wDriveRail, active);
+		Show(m_wDriveZero, active);
+		Show(m_wDriveLeg, active);
+		Show(m_wDriveLabel, active);
+		if (!active)
+			return;
+
+		float angle = drive.GetIndependentHipYaw() + drive.GetWalkerDriveForwardOffsetDeg();
+		CGS_TorsoTwistComponent torso = CGS_TorsoTwistComponent.Find(mech);
+		if (torso)
+			angle -= torso.GetTwist();
+		if (angle > 180)
+			angle -= 360;
+		if (angle < -180)
+			angle += 360;
+		string side = "CENTER";
+		if (angle > 0.5)
+			side = string.Format("R %1 deg", Math.Round(angle));
+		else if (angle < -0.5)
+			side = string.Format("L %1 deg", Math.Round(-angle));
+		BFA_MechControllerComponent pilot = BFA_MechControllerComponent.Cast(mech.FindComponent(BFA_MechControllerComponent));
+		int setting = 0;
+		if (pilot)
+			setting = Math.Round(pilot.GetWalkerThrottle() * 100);
+		m_wDriveLabel.SetText(string.Format("LEGS   %1      /      THROTTLE   %2", side, setting) + "%");
+		Place(m_wDriveBG, x, y);
+		Place(m_wDriveLabel, x + 12, y + 3);
+		Place(m_wDriveRail, x + 16, y + 32);
+		Place(m_wDriveZero, x + 201, y + 26);
+		Place(m_wDriveLeg, x + 198 + 186 * Math.Clamp(angle / 90.0, -1, 1), y + 28);
+	}
 
 	protected ImageWidget m_wRwCombatPanel;
 	protected ImageWidget m_wRwCombatHeaderBar;
@@ -81,12 +120,17 @@ modded class BFA_MechHUDDisplay
 		Color white = new Color(0.94, 0.98, 1, 1);
 		Color muted = new Color(0.62, 0.73, 0.77, 1);
 
+		m_wDriveBG = PanelRect(404, 44, background);
+		m_wDriveRail = PanelRect(372, 2, muted);
+		m_wDriveZero = PanelRect(2, 14, white);
+		m_wDriveLeg = PanelRect(8, 10, new Color(1, 0.73, 0.35, 1));
+		m_wDriveLabel = PanelText(380, 22, 15, title);
 		m_wRwCombatPanel = PanelRect(RW_COMBAT_PANEL_W, 160, background);
 		m_wRwCombatHeaderBar = PanelRect(RW_COMBAT_PANEL_W, 3, title);
-		m_wRwCombatTitle = PanelText(RW_COMBAT_PANEL_W - 20, 26, 18, white);
-		m_wRwCombatMode = PanelText(RW_COMBAT_PANEL_W - 20, 22, 14, title);
-		m_wRwCombatGroups = PanelText(RW_COMBAT_PANEL_W - 20, 23, 13, muted);
-		m_wRwCombatHeat = PanelText(RW_COMBAT_PANEL_W - 20, 24, 13, white);
+		m_wRwCombatTitle = PanelText(RW_COMBAT_PANEL_W - 20, 26, 20, white);
+		m_wRwCombatMode = PanelText(RW_COMBAT_PANEL_W - 20, 22, 16, title);
+		m_wRwCombatGroups = PanelText(RW_COMBAT_PANEL_W - 20, 23, 16, muted);
+		m_wRwCombatHeat = PanelText(RW_COMBAT_PANEL_W - 20, 24, 16, white);
 
 		for (int i = 0; i < RW_COMBAT_MAX_ROWS; i++)
 		{
@@ -94,7 +138,7 @@ modded class BFA_MechHUDDisplay
 			m_aRwCombatRowStripe.Insert(PanelRect(4, RW_COMBAT_ROW_H - 3, title));
 			m_aRwCombatRowName.Insert(PanelText(215, 20, 16, white));
 			m_aRwCombatRowStatus.Insert(PanelText(134, 20, 15, title));
-			m_aRwCombatRowDetail.Insert(PanelText(RW_COMBAT_PANEL_W - 35, 18, 12, muted));
+			m_aRwCombatRowDetail.Insert(PanelText(RW_COMBAT_PANEL_W - 35, 18, 15, muted));
 			m_aRwCombatRowBarBg.Insert(PanelRect(RW_COMBAT_PANEL_W - 33, 3, new Color(0.11, 0.24, 0.27, 1)));
 			m_aRwCombatRowBar.Insert(PanelRect(RW_COMBAT_PANEL_W - 33, 3, title));
 		}
@@ -108,7 +152,7 @@ modded class BFA_MechHUDDisplay
 			else
 				m_aRwAimDecor.Insert(PanelRect(2, 16, title));
 		}
-		m_wRwAimMode = PanelText(220, 22, 14, title);
+		m_wRwAimMode = PanelText(220, 22, 16, title);
 		m_wRwAimDistance = PanelText(220, 20, 12, muted);
 		m_wRwAimContext = PanelText(270, 20, 12, muted);
 	}
@@ -273,6 +317,7 @@ modded class BFA_MechHUDDisplay
 		bool canAim = core && core.CanStationAim(station);
 		if (!canAim)
 		{
+			RW_DriveDisplay(mech, "", 0, 0);
 			RW_ShowCombat(false);
 			return;
 		}
@@ -280,13 +325,43 @@ modded class BFA_MechHUDDisplay
 		WorkspaceWidget ws = GetGame().GetWorkspace();
 		float sw = ws.DPIUnscale(ws.GetWidth());
 		float sh = ws.DPIUnscale(ws.GetHeight());
+		CGS_PilotHUDComponent cfg = CGS_PilotHUDComponent.Find(mech);
+		bool cockpit = cfg && cfg.m_bEnabled && cfg.m_bReferenceLayout;
+		if (cockpit)
+		{
+			m_aWeapons.Clear();
+			m_aGroups.Clear();
+			core.GetUsableWeaponGroups(station, m_aGroups);
+			BFA_MechHUD.GetStationWeapons(mech, station, core.GetSelectedWeaponGroup(station), m_aWeapons);
+		}
+		// Keep the selected bank first. Custom groups may share a hardpoint.
+		array<int> rowBanks = {};
+		for (int active = 0; active < m_aWeapons.Count(); active++)
+			rowBanks.Insert(core.GetSelectedWeaponGroup(station));
+		array<BFA_MechWeaponModuleComponent> bankWeapons = {};
+		foreach (int bank : m_aGroups)
+		{
+			if (bank == core.GetSelectedWeaponGroup(station)) continue;
+			bankWeapons.Clear();
+			BFA_MechHUD.GetStationWeapons(mech, station, bank, bankWeapons);
+			foreach (BFA_MechWeaponModuleComponent extra : bankWeapons)
+			{
+				if (!extra || m_aWeapons.Contains(extra)) continue;
+				m_aWeapons.Insert(extra);
+				rowBanks.Insert(bank);
+			}
+		}
 		int count = Math.Min(m_aWeapons.Count(), RW_COMBAT_MAX_ROWS);
-		float panelH = 102 + Math.Max(count, 1) * RW_COMBAT_ROW_H;
+		float panelH = 108 + Math.Max(count, 2) * RW_COMBAT_ROW_H;
 		float px = sw - RW_COMBAT_PANEL_W - MARGIN;
 		float py = Math.Max(60, sh - panelH - MARGIN);
 		int group = core.GetSelectedWeaponGroup(station);
 
 		RW_ShowCombat(true);
+		if (cockpit)
+			RW_DriveDisplay(mech, "", 0, 0);
+		else
+			RW_DriveDisplay(mech, station, px, py - 49);
 		FrameSlot.SetSize(m_wRwCombatPanel, RW_COMBAT_PANEL_W, panelH);
 		Place(m_wRwCombatPanel, px, py);
 		Place(m_wRwCombatHeaderBar, px, py);
@@ -294,7 +369,7 @@ modded class BFA_MechHUDDisplay
 		Place(m_wRwCombatMode, px + 12, py + 34);
 		Place(m_wRwCombatGroups, px + 12, py + panelH - 44);
 		Place(m_wRwCombatHeat, px + 12, py + panelH - 23);
-		m_wRwCombatTitle.SetText("CGS  //  WEAPON SYSTEMS");
+		m_wRwCombatTitle.SetText("FIRE CONTROL");
 		m_wRwCombatMode.SetText(string.Format("%1  /  GROUP %2", station, group));
 
 		string fireMode = "GROUP FIRE";
@@ -303,12 +378,13 @@ modded class BFA_MechHUDDisplay
 			fireMode = "CHAIN FIRE";
 		m_wRwCombatMode.SetText(string.Format("%1  /  GROUP %2  /  %3", station, group, fireMode));
 
-		string others = "OTHER BANKS:";
+		string others;
 		foreach (int g : m_aGroups)
 		{
 			if (g != group)
-				others = others + string.Format("   [%1]", g);
+				others = others + string.Format("  [%1]", g);
 		}
+		if (!others.IsEmpty()) others = "BANKS" + others;
 		m_wRwCombatGroups.SetText(others);
 
 		CGS_MechHeatComponent heat = CGS_MechHeatComponent.Find(mech);
@@ -366,8 +442,9 @@ modded class BFA_MechHUDDisplay
 			Place(m_aRwCombatRowBarBg[i], px + 19, ry + 40);
 			Place(m_aRwCombatRowBar[i], px + 19, ry + 40);
 			m_aRwCombatRowStripe[i].SetColor(color);
-			m_aRwCombatRowName[i].SetText(ShortName(weapon.GetDisplayName(), 23));
+			m_aRwCombatRowName[i].SetText(string.Format("[%1] %2", rowBanks[i], ShortName(weapon.GetDisplayName(), 19)));
 
+			int cycleMs = weapon.GetCycleRemainingMs();
 			string status = "READY";
 			if (shutDown)
 				status = "SHUTDOWN";
@@ -377,8 +454,22 @@ modded class BFA_MechHUDDisplay
 				status = "EMPTY";
 			else if (hot)
 				status = "OVERHEAT";
-			m_aRwCombatRowStatus[i].SetText(status);
+			else if (cycleMs > 0)
+				status = string.Format("CYCLE %1s", Math.Ceil(cycleMs / 100.0) / 10.0);
 			if (status == "READY")
+			{
+				RW_LRMWeapon rack = RW_LRMWeapon.Cast(weapon);
+				CGS_TargetDesignator tag = CGS_TargetDesignator.Cast(weapon);
+				if (rack && !rack.IsBarrageMode())
+				{
+					status = "NEED LOCK";
+					if (!Replication.IsServer()) status = "GUIDED";
+					else if (rack.HasLRMLock()) status = "LOCKED";
+				}
+				if (tag && tag.IsLaserOn()) status = "LASING";
+			}
+			m_aRwCombatRowStatus[i].SetText(status);
+			if (status == "READY" || status == "LOCKED" || status == "LASING")
 				m_aRwCombatRowStatus[i].SetColor(new Color(0.52, 0.98, 0.65, 1));
 			else
 				m_aRwCombatRowStatus[i].SetColor(new Color(1, 0.65, 0.43, 1));
@@ -396,6 +487,8 @@ modded class BFA_MechHUDDisplay
 			float fill = 1;
 			if (weapon.IsReloading())
 				fill = weapon.GetReloadProgress();
+			else if (cycleMs > 0)
+				fill = 1.0 - (cycleMs * 1.0 / Math.Max(weapon.GetCycleDurationMs(), 1));
 			else if (weapon.UsesAmmo() && weapon.GetMagazineSize() > 0)
 			{
 				float magazineSize = weapon.GetMagazineSize();
@@ -409,12 +502,18 @@ modded class BFA_MechHUDDisplay
 		{
 			Show(m_aRwCombatRowName[0], true);
 			Show(m_aRwCombatRowStatus[0], true);
-			Place(m_aRwCombatRowName[0], px + 18, py + 70);
-			Place(m_aRwCombatRowStatus[0], px + 255, py + 70);
-			m_aRwCombatRowName[0].SetText("NO FITTED WEAPONS");
-			m_aRwCombatRowStatus[0].SetText("UNARMED");
+			Place(m_aRwCombatRowName[0], px + 18, py + 84);
+			Place(m_aRwCombatRowStatus[0], px + 255, py + 84);
+			m_aRwCombatRowName[0].SetText("NO WEAPONS FITTED");
+			m_aRwCombatRowStatus[0].SetText("");
 		}
 		RW_UpdateAim(mech, station, ws, firstWeapon, firstType, RW_CombatTypeColor(firstType));
+		if (cockpit)
+		{
+			Show(m_wRwAimMode, false);
+			Show(m_wRwAimDistance, false);
+			Show(m_wRwAimContext, false);
+		}
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -458,12 +557,347 @@ modded class BFA_MechHUDDisplay
 //------------------------------------------------------------------------------------------------
 modded class CGS_MWReferenceHUD
 {
+    protected ImageWidget m_wPort, m_wStarboard, m_wCourse, m_wRangePlate, m_wScanPlate;
+    protected TextWidget m_wVelocity;
+    protected ImageWidget m_wBridge, m_wBearingTick, m_wArmorEdge, m_wWaistDot, m_wStrideDot;
+    protected TextWidget m_wBearingText, m_wDriveText, m_wPowerText, m_wAlert, m_wSystems;
+    protected ref array<ImageWidget> m_aThrottleScale = {};
+    protected ref array<ImageWidget> m_aThermalScale = {};
+    protected ref array<ImageWidget> m_aScope = {};
+    protected ref array<ImageWidget> m_aWaist = {};
+    protected ref Color m_Cyan = new Color(0.30, 0.94, 0.98, 1);
+    protected ref Color m_Amber = new Color(1, 0.72, 0.27, 1);
+    protected ref Color m_Ink = new Color(0.014, 0.046, 0.068, 0.85);
+    protected ref Color m_Idle = new Color(0.12, 0.24, 0.29, 0.82);
+    protected ref Color m_Danger = new Color(1, 0.26, 0.14, 1);
+
+    override protected void Build()
+    {
+        super.Build();
+        m_wBridge = Rect(700, 84, m_Ink, -1);
+        m_wPort = Rect(150, 62, m_Ink, -1);
+        m_wStarboard = Rect(144, 34, m_Ink, -1);
+        m_wCourse = Rect(152, 28, m_Ink, -1);
+        m_wRangePlate = Rect(98, 26, m_Ink, -1);
+        m_wScanPlate = Rect(166, 26, m_Ink, -1);
+        m_wVelocity = Text(140, 28, 18, m_Cyan);
+        Size(m_wTargetReadout, 115, 27);
+        Size(m_wWeaponAimLegend, 158, 24);
+        Size(m_wRadarCaption, 190, 25);
+        foreach (ImageWidget tick : m_aTapeTicks) Tint(tick, m_Cyan);
+        foreach (ImageWidget sight : m_aSightOuter) Size(sight, 4, 5);
+        m_wBearingTick = Rect(5, 15, m_Amber, 1);
+        m_wBearingText = Text(220, 26, 18, m_Amber);
+        m_wDriveText = Text(192, 30, 20, m_Amber);
+        m_wPowerText = Text(160, 30, 20, m_Cyan);
+        m_wAlert = Text(260, 30, 22, m_Danger);
+        m_wSystems = Text(380, 26, 17, m_Cyan);
+        m_wArmorEdge = Rect(378, 3, m_Cyan, 1);
+        m_wWaistDot = Rect(10, 10, m_Amber, 2);
+        m_wStrideDot = Rect(7, 7, m_Cyan, 2);
+        for (int i = 0; i < 20; i++)
+        {
+            m_aThrottleScale.Insert(Rect(19, 6, m_Idle));
+            m_aThermalScale.Insert(Rect(19, 6, m_Idle));
+        }
+        for (int j = 0; j < 37; j++)
+            m_aWaist.Insert(Rect(4, 4, m_Cyan));
+        for (int row = 0; row < 48; row++)
+        {
+            float dy = (row - 23.5) * 4;
+            float width = 2 * Math.Sqrt(9216 - dy * dy);
+            m_aScope.Insert(Rect(width, 4, m_Ink, -2));
+        }
+        m_wWeaponAimLegend.SetExactFontSize(16);
+        m_wHeading.SetExactFontSize(23);
+        m_wHipBearing.SetExactFontSize(16);
+        m_wTargetReadout.SetExactFontSize(17);
+        m_wRadarCaption.SetExactFontSize(16);
+        m_wArmorTitle.SetExactFontSize(17);
+        m_wArmorValue.SetExactFontSize(21);
+        m_wHeatSpeed.SetExactFontSize(18);
+        foreach (TextWidget label : m_aTapeLabels)
+        {
+            label.SetExactFontSize(16);
+            Size(label, 48, 21);
+        }
+        foreach (ImageWidget dot : m_aRadarRings)
+            Tint(dot, new Color(0.42, 0.91, 0.95, 0.72));
+        Tint(m_wArmorPanel, m_Ink);
+        Tint(m_wRadarTorso, m_Amber);
+        Tint(m_wRadarSelf, m_Cyan);
+    }
+
+    override void Destroy()
+    {
+        m_aScope.Clear();
+        m_aWaist.Clear();
+        m_aThrottleScale.Clear();
+        m_aThermalScale.Clear();
+        super.Destroy();
+    }
+
+    protected float RW_HipAngle(IEntity mech)
+    {
+        BFA_MechMovementComponent drive = BFA_MechMovementComponent.Cast(mech.FindComponent(BFA_MechMovementComponent));
+        if (drive && drive.UsesIndependentWalkerHip())
+            return drive.GetIndependentHipYaw() + drive.GetWalkerDriveForwardOffsetDeg();
+        return 0;
+    }
+
+    override protected void DrawRadar(IEntity mech, CGS_PilotHUDComponent cfg, float screenW, float screenH, bool visible)
+    {
+        // Move the entire scope, including contact projection, clear of the chase camera.
+        vector camera[4];
+        GetGame().GetWorld().GetCurrentCamera(camera);
+        float offset = 0;
+        if (vector.Dot(mech.GetOrigin() - camera[3], camera[2]) > 5)
+            offset = Math.Clamp(screenW * 0.5 - 535, 0, 255);
+        super.DrawRadar(mech, cfg, screenW - offset * 2, screenH, visible);
+        float cx = screenW * 0.5 - offset;
+        float cy = screenH - MARGIN - RADAR * 0.5;
+        Show(m_wStrideDot, visible);
+        Show(m_wScanPlate, visible);
+        Place(m_wScanPlate, cx - 83, cy - 124);
+        for (int i = 0; i < m_aScope.Count(); i++)
+        {
+            Show(m_aScope[i], visible);
+            if (visible)
+            {
+                float dy = (i - 23.5) * 4;
+                Place(m_aScope[i], cx - Math.Sqrt(9216 - dy * dy), cy + dy - 2);
+            }
+        }
+        if (!visible) return;
+        float leg = RW_HipAngle(mech) * Math.DEG2RAD;
+        Place(m_wStrideDot, cx + 40 * Math.Sin(leg) - 3, cy - 40 * Math.Cos(leg) - 3);
+
+        float range = cfg.m_fRadarRange;
+        if (range <= 0) range = cfg.m_fSensorRange;
+        m_wRadarCaption.SetText(string.Format("RADAR   %1 m", Math.Round(range)));
+        Place(m_wRadarCaption, cx - 64, cy - 121);
+    }
+
+    override protected void DrawStatus(IEntity mech, float screenW, float screenH, float now, bool visible)
+    {
+        super.DrawStatus(mech, screenW, screenH, now, visible);
+        float cx = screenW * 0.5;
+        float cy = screenH * 0.5;
+        float root = mech.GetYawPitchRoll()[0];
+        CGS_TorsoTwistComponent joint = CGS_TorsoTwistComponent.Find(mech);
+        float twist = 0;
+        if (joint) twist = joint.GetTwist();
+        float upper = WrapMWHeading(root + twist);
+        for (int mark = 0; mark < m_aTapeTicks.Count(); mark++)
+        {
+            if ((mark + (int)Math.Round(upper / 5.0)) % 3 == 0)
+                Size(m_aTapeTicks[mark], 3, 10);
+            else
+                Size(m_aTapeTicks[mark], 2, 6);
+        }
+        float hip = RW_HipAngle(mech);
+        float relative = ShortMWAngle(twist, hip);
+        float span = Math.Min(screenW * 0.65, MW_TAPE_WIDTH);
+        Size(m_wBridge, span + 52, 90);
+        Place(m_wBridge, cx - span * 0.5 - 26, 10);
+        Place(m_wHeading, cx - 45, 18);
+        m_wHeading.SetText(string.Format("HDG %1", RW_Bearing(upper)));
+        Place(m_wHipBearing, cx - span * 0.5, 24);
+        BFA_MechMovementComponent chassis = BFA_MechMovementComponent.Cast(mech.FindComponent(BFA_MechMovementComponent));
+        string chassisLabel = "LEGS";
+        if (chassis && chassis.GetLocomotionMode() == 1) chassisLabel = "TRACKS";
+        if (chassis && chassis.GetLocomotionMode() == 2) chassisLabel = "HULL";
+        m_wHipBearing.SetText(chassisLabel + "  " + RW_Bearing(root + hip));
+        BFA_MechAimComponent aim = BFA_MechAimComponent.Cast(mech.FindComponent(BFA_MechAimComponent));
+        Show(m_wBearingTick, false);
+        Show(m_wBearingText, false);
+        Show(m_wTargetReadout, false);
+        Show(m_wRangePlate, false);
+
+        if (aim)
+        {
+            vector point = mech.CoordToParent(aim.GetAimLocalPointForStation(m_sHudStation));
+            vector ray = point - mech.GetOrigin();
+            if (ray.LengthSq() > 1)
+            {
+                float bearing = WrapMWHeading(Math.Atan2(ray[0], ray[2]) * Math.RAD2DEG);
+                float delta = ShortMWAngle(upper, bearing);
+                Show(m_wBearingTick, Math.AbsFloat(delta) <= 90);
+                Place(m_wBearingTick, cx + delta * span / 180 - 2, 50);
+                Show(m_wBearingText, true);
+                Place(m_wBearingText, cx + span * 0.5 - 110, 22);
+                m_wBearingText.SetText(string.Format("AIM  %1", RW_Bearing(bearing)));
+                Show(m_wTargetReadout, true);
+                Show(m_wRangePlate, true);
+                Place(m_wRangePlate, cx + 43, cy + 31);
+                Place(m_wTargetReadout, cx + 52, cy + 33);
+                m_wTargetReadout.SetText(string.Format("%1 m", Math.Round(ray.Length())));
+            }
+        }
+        float radius = Math.Clamp(screenH / 920.0, 0.6, 1.0) * 136;
+        float side = radius * 1.28;
+        float arcY = cy + radius + 22;
+        for (int i = 0; i < 37; i++)
+        {
+            float a = (i - 18) * 5 * Math.DEG2RAD;
+            Place(m_aWaist[i], cx + Math.Sin(a) * 110 - 2, arcY + Math.Cos(a) * 32);
+        }
+        float angle = Math.Clamp(relative, -90, 90) * Math.DEG2RAD;
+        Place(m_wWaistDot, cx + Math.Sin(angle) * 110 - 5, arcY + Math.Cos(angle) * 32 - 3);
+        string legText = "CENTER";
+        if (relative > 0.5) legText = string.Format("R %1", Math.Round(relative));
+        if (relative < -0.5) legText = string.Format("L %1", Math.Round(-relative));
+        Place(m_wCourse, cx - 76, arcY - 3);
+        Place(m_wWeaponAimLegend, cx - 59, arcY);
+        Show(m_wWeaponAimLegend, true);
+        m_wWeaponAimLegend.SetText(chassisLabel + "  " + legText);
+        BFA_MechControllerComponent pilot = BFA_MechControllerComponent.Cast(mech.FindComponent(BFA_MechControllerComponent));
+        float throttle = 0;
+        if (chassis && chassis.GetLocomotionMode() != 0) throttle = chassis.GetForwardInput();
+        else if (pilot) throttle = pilot.GetWalkerThrottle();
+        CGS_MechHeatComponent reactor = CGS_MechHeatComponent.Find(mech);
+        float heat = 0;
+        if (reactor) heat = Math.Clamp(reactor.GetHeat01(), 0, 1);
+        Color thermal = m_Cyan;
+        if (heat > 0.74) thermal = m_Amber;
+        if (heat >= 0.9 || (reactor && reactor.IsOverheated())) thermal = m_Danger;
+        for (int n = 0; n < 20; n++)
+        {
+            float y = cy + 73 - n * 8;
+            ImageWidget bar = m_aThrottleScale[n];
+            Place(bar, cx - side - 24, y);
+            Tint(bar, m_Idle);
+            if (n < Math.AbsFloat(throttle) * 20) Tint(bar, m_Amber);
+            ImageWidget temp = m_aThermalScale[n];
+            Place(temp, cx + side + 5, y);
+            Tint(temp, m_Idle);
+            if (n < heat * 20) Tint(temp, thermal);
+        }
+        Place(m_wPort, cx - side - 178, cy - 31);
+        Place(m_wStarboard, cx + side + 28, cy - 17);
+        Place(m_wDriveText, cx - side - 164, cy - 28);
+        Place(m_wVelocity, cx - side - 164, cy + 1);
+        m_wVelocity.SetText(string.Format("%1 KM/H", Math.Round(BFA_MechHUD.GetSpeed(mech) * 3.6)));
+        Place(m_wPowerText, cx + side + 40, cy - 14);
+        m_wDriveText.SetText(string.Format("THR  %1", Math.Round(throttle * 100)) + "%");
+        m_wPowerText.SetText(string.Format("HEAT  %1", Math.Round(heat * 100)) + "%");
+        Tint(m_wPowerText, thermal);
+        bool warning = reactor && (reactor.IsShutDown() || reactor.IsOverheated() || heat >= 0.9);
+        Show(m_wAlert, warning);
+        if (warning)
+        {
+            Place(m_wAlert, cx - 102, cy - radius - 62);
+            string alert = "HEAT CRITICAL";
+            if (reactor.IsShutDown()) alert = "REACTOR OFFLINE";
+            m_wAlert.SetText(alert);
+            m_wAlert.SetOpacity(0.78 + 0.22 * Math.Sin(now * 7));
+        }
+    }
+
+    protected int RW_Bearing(float yaw)
+    {
+        int degrees = Math.Round(WrapMWHeading(yaw));
+        return degrees % 360;
+    }
+
+    override protected void DrawArmor(IEntity mech, float screenW, float screenH)
+    {
+        if (m_pPartData) m_pPartData.Poll(mech);
+        float x = 28;
+        float y = screenH - 226;
+        Place(m_wArmorPanel, x, y);
+        Size(m_wArmorPanel, 378, 198);
+        Place(m_wArmorEdge, x, y);
+        Place(m_wArmorTitle, x + 14, y + 12);
+        Size(m_wArmorTitle, 335, 25);
+        m_wArmorTitle.SetText("STRUCTURAL INTEGRITY");
+        Show(m_wFrontLabel, false);
+        Show(m_wRearLabel, false);
+        Show(m_wHeatTrack, false);
+        Show(m_wHeatFill, false);
+        foreach (CGS_MWReferenceDollPart part : m_aDollParts)
+        {
+            Show(part.m_wCell, part.m_iView == 0);
+            if (part.m_iView != 0) continue;
+            Place(part.m_wCell, x + 18 + part.m_fX * 1.52, y + 46 + part.m_fY * 1.52);
+            Size(part.m_wCell, part.m_fW * 1.52, part.m_fH * 1.52);
+            Tint(part.m_wCell, m_Idle);
+            if (m_pPartData && m_pPartData.HasPart(part.m_iSection))
+                Tint(part.m_wCell, MWHealthColor(m_pPartData.PartHealth(part.m_iSection), m_pPartData.PartDead(part.m_iSection)));
+        }
+        float hull = BFA_MechHUD.GetHealth01(mech);
+        Place(m_wArmorValue, x + 155, y + 48);
+        Size(m_wArmorValue, 216, 30);
+        m_wArmorValue.SetText("HULL   --");
+        if (hull >= 0) m_wArmorValue.SetText(string.Format("HULL   %1", Math.Round(hull * 100)) + "%");
+        Place(m_wHullTrack, x + 155, y + 85);
+        Place(m_wHullFill, x + 155, y + 85);
+        Size(m_wHullTrack, 202, 7);
+        Size(m_wHullFill, Math.Max(1, hull * 202), 7);
+        Show(m_wHullFill, hull > 0);
+        Tint(m_wHullFill, MWHealthColor(hull, hull <= 0));
+        Place(m_wHeatSpeed, x + 155, y + 106);
+        BFA_MechMovementComponent lift = BFA_MechMovementComponent.Cast(mech.FindComponent(BFA_MechMovementComponent));
+        if (lift && lift.GetLocomotionMode() == 2)
+        {
+            string mode = "SKIM";
+            if (lift.RW_HoldingAltitude()) mode = "HOLD";
+            m_wHeatSpeed.SetText(string.Format("%1   %2 M", mode, Math.Round(lift.RW_GetHoverClearance() * 10) / 10.0));
+        }
+        else
+            m_wHeatSpeed.SetText(string.Format("SPD    %1 KM/H", Math.Round(BFA_MechHUD.GetSpeed(mech) * 3.6)));
+        int maximum;
+        int charges = BFA_MechHUD.GetPointDefenseCharges(mech, maximum);
+        int jets = BFA_MechHUD.GetJumpJetCharges(mech);
+        string systems;
+        m_wSystems.SetColor(m_Cyan);
+        if (charges >= 0) systems = string.Format("AMS %1/%2  ", charges, maximum);
+        if (jets >= 0) systems += string.Format("JETS %1", jets);
+        CGS_MechLegStatus legs = CGS_MechLegStatus.Get(mech);
+        if (legs && !legs.m_bIgnored && legs.m_iDestroyed > 0) systems = "LEG DESTROYED";
+        if (legs && !legs.m_bIgnored && legs.IsImmobile()) systems = "IMMOBILE";
+        if (lift && m_pPartData)
+        {
+            float leftDrive = m_pPartData.PartHealth(CGS_EMechHudSection.LEFT_LEG);
+            float rightDrive = m_pPartData.PartHealth(CGS_EMechHudSection.RIGHT_LEG);
+            if (lift.GetLocomotionMode() != 0)
+            {
+                leftDrive = lift.CGS_DrivePartHealth(false);
+                rightDrive = lift.CGS_DrivePartHealth(true);
+            }
+            if (leftDrive >= 0 && rightDrive >= 0 && Math.Min(leftDrive, rightDrive) < 0.999)
+            {
+                string unit = "LEG";
+                if (lift.GetLocomotionMode() == 1) unit = "TRACK";
+                if (lift.GetLocomotionMode() == 2) unit = "FAN";
+                m_wSystems.SetColor(m_Amber);
+                systems = unit + " L" + Math.Ceil(leftDrive * 100).ToString() + "% R" + Math.Ceil(rightDrive * 100).ToString() + "%";
+                if (leftDrive == 0 || rightDrive == 0)
+                {
+                    m_wSystems.SetColor(m_Danger);
+                    string sideOut = "LEFT";
+                    if (rightDrive == 0) sideOut = "RIGHT";
+                    systems = sideOut + " " + unit + " OUT";
+                    if (leftDrive == 0 && rightDrive == 0) systems = "IMMOBILE";
+                }
+            }
+        }
+        if (BFA_MechHUD.IsSwapping(mech)) systems = "SWAPPING LOADOUT";
+        Place(m_wSystems, x + 155, y + 145);
+        m_wSystems.SetText(systems);
+    }
+
     override protected void DrawWeapons(IEntity mech, float screenW, float screenH)
     {
         // The reference HUD creates widgets during Build(). Hide all of its
-        // weapon-list widgets, including the NO FITTED WEAPONS fallback.
+        // weapon-list widgets, including the NO WEAPONS FITTED fallback.
         // No call to super.DrawWeapons: RW_MechCombatHUD is the sole weapon
         // panel owner while the Warfare addon is loaded.
+        // The bore markers still need the actual modules when the stock list is hidden.
+        m_aMWWeapons.Clear();
+        BFA_MechCoreComponent core = BFA_MechCoreComponent.Cast(mech.FindComponent(BFA_MechCoreComponent));
+        if (core && core.CanStationAim(m_sHudStation))
+            BFA_MechHUD.GetStationWeapons(mech, m_sHudStation, core.GetSelectedWeaponGroup(m_sHudStation), m_aMWWeapons);
         Show(m_wWeaponPanel, false);
         Show(m_wWeaponTitle, false);
         Show(m_wWeaponMode, false);

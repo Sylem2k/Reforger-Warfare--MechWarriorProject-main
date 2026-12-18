@@ -50,6 +50,12 @@ Vehicle {
    m_fReticleAimDistance 1000
    m_iLocalAimTickMs 16
   }
+  CGS_PilotHUDComponent "{DBB7F08AB70E4CDF}" {
+   m_bEnabled 1
+   m_bReferenceLayout 1
+   m_bShowRadar 1
+   m_bShowStatus 1
+  }
   BFA_MechControllerComponent "{6A8740653CE8F8D0}" {
    MaxStartupTime 8
    m_sCrewStationId "DRIVER"
@@ -467,6 +473,9 @@ Vehicle {
    }
   }
   BFA_MechMovementComponent "{6A8740653CE8F8D7}" {
+   m_bWalkerHipDrive 1
+   m_bWalkerHipWaistFollow 1
+   m_fWalkerHipWaistLimit 90
    m_aLegPairs {
     BFA_MechLegPair "{6A8740653CE8F8DE}" {
      m_sLeftLegSlotName "Leg_L1"
@@ -531,6 +540,13 @@ Vehicle {
   CGS_MechHeatComponent "{A36842B633E983F4}" {
    m_fMaxHeat 200
    m_fCoolingPerSecond 5
+  }
+  CGS_HipTwistComponent "{7188A267C6684EEB}" {
+   m_sHipSlot "Hip"
+   m_aLegSlots {
+    "Leg_L1"
+    "Leg_R1"
+   }
   }
   CGS_TorsoTwistComponent "{6AA8094CACA5CDF2}" {
    m_TorsoPivotPoint PointInfo "{C627000000050001}" {

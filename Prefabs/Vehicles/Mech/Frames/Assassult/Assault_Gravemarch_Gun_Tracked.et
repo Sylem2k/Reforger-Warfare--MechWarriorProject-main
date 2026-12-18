@@ -22,6 +22,12 @@ Vehicle {
    m_fReticleAimDistance 1000
    m_iLocalAimTickMs 16
   }
+  CGS_PilotHUDComponent "{D07A90AA982AF2C2}" {
+   m_bEnabled 1
+   m_bReferenceLayout 1
+   m_bShowRadar 1
+   m_bShowStatus 1
+  }
   BFA_MechControllerComponent "{6AB64C955AF35BCE}" {
    MaxStartupTime 8
    m_sCrewStationId "DRIVER"
@@ -1118,14 +1124,14 @@ Vehicle {
      Offset 1.0507 -0.6929 -0.1359
      Angles 0 -4.0234 0
      MergePhysics 0
-     Prefab "{7F6BE7BE29EE589A}Prefabs/Vehicles/Mech/Mech_Parts/New_Mech_Tracked_Right.et"
+     Prefab "{7F6BE7BE29EE589A}Prefabs/Vehicles/Mech/Mech_Parts/Tracks/New_Mech_Tracked_Right.et"
      DisablePhysicsInteraction 1
     }
     EntitySlotInfo Track_L1 {
      Offset -1.0681 -0.7752 -0.0825
      Angles 0 -0.8583 0
      MergePhysics 0
-     Prefab "{D9463F96159C6C8F}Prefabs/Vehicles/Mech/Mech_Parts/New_Mech_Tracked_Left.et"
+     Prefab "{D9463F96159C6C8F}Prefabs/Vehicles/Mech/Mech_Parts/Tracks/New_Mech_Tracked_Left.et"
      DisablePhysicsInteraction 1
     }
     EntitySlotInfo Arm_L {

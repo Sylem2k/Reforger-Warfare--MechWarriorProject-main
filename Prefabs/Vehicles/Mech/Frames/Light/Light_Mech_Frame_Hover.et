@@ -22,6 +22,12 @@ Vehicle {
    m_fReticleAimDistance 1000
    m_iLocalAimTickMs 16
   }
+  CGS_PilotHUDComponent "{D07A90AA982AF2C5}" {
+   m_bEnabled 1
+   m_bReferenceLayout 1
+   m_bShowRadar 1
+   m_bShowStatus 1
+  }
   BFA_MechControllerComponent "{6AB64C954031B80E}" {
    MaxStartupTime 8
    m_sCrewStationId "DRIVER"
@@ -886,13 +892,13 @@ Vehicle {
     EntitySlotInfo HoverPad_R1 {
      Offset 1.0781 -0.8991 -0.8333
      MergePhysics 0
-     Prefab "{A233B9FCF4E68697}Prefabs/Vehicles/Mech/Mech_Parts/New_Mech_Hover_Right.et"
+     Prefab "{A233B9FCF4E68697}Prefabs/Vehicles/Mech/Mech_Parts/Hover/New_Mech_Hover_Right.et"
      DisablePhysicsInteraction 1
     }
     EntitySlotInfo HoverPad_L1 {
      Offset -1.3406 -0.7979 -0.5877
      MergePhysics 0
-     Prefab "{A233B9FCF4E68696}Prefabs/Vehicles/Mech/Mech_Parts/New_Mech_Hover_Left.et"
+     Prefab "{A233B9FCF4E68696}Prefabs/Vehicles/Mech/Mech_Parts/Hover/New_Mech_Hover_Left.et"
      DisablePhysicsInteraction 1
     }
     EntitySlotInfo Hip {

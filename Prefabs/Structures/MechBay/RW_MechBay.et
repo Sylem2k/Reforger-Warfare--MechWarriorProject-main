@@ -19,11 +19,11 @@ GenericEntity {
     }
     RW_BayFrameEntry "{6AB817BA6B1B9EF1}" {
      m_sName "Cricket Tracked"
-     m_sPrefab "{8502A8F9143803B8}Prefabs/Vehicles/Mech/Frames/Medium/Med_Mech_Frame_Tracked.et"
+     m_sPrefab "{2917CB126F6B6F88}Prefabs/Vehicles/Mech/Frames/Light/Light_Mech_Frame_Tracked.et"
     }
     RW_BayFrameEntry "{6AB817BA73AA4F80}" {
      m_sName "Cricket Hover"
-     m_sPrefab "{4220812838528A42}Prefabs/Vehicles/Mech/Frames/Medium/Med_Mech_Frame_Hover.et"
+     m_sPrefab "{431525BE9AD0C40B}Prefabs/Vehicles/Mech/Frames/Light/Light_Mech_Frame_Hover.et"
     }
     RW_BayFrameEntry "{6E6016EC8D41D2BE}" {
      m_sName "Warden (Medium)"
@@ -38,7 +38,7 @@ GenericEntity {
      m_sPrefab "{8502A8F9143803B8}Prefabs/Vehicles/Mech/Frames/Medium/Med_Mech_Frame_Tracked.et"
     }
     RW_BayFrameEntry "{6AB817BA41266569}" {
-     m_sName "Warden-Hover_Missle"
+     m_sName "Warden - Hover - Missile"
      m_sPrefab "{4220812838528A42}Prefabs/Vehicles/Mech/Frames/Medium/Med_Mech_Frame_Hover.et"
     }
     RW_BayFrameEntry "{BA71000020260001}" {
