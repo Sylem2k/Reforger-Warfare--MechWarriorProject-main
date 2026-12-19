@@ -32,7 +32,7 @@ GenericEntity {
     m_Color 0.2 1 0.4 0.9
    }
    m_MuzzlePoint PointInfo "{9923DCC611D647B3}" {
-    Offset 0 0.5 0.45
+    Offset 0 0.055 1.37
    }
    m_fMuzzleClearance 0.3
    m_iMagazineSize 60
@@ -53,12 +53,12 @@ GenericEntity {
    m_aTubeGrids {
     CGS_TubeGrid "{A3BC11DE3335FFCE}" {
      m_FirstTube PointInfo "{6C1ED2B2F07304A6}" {
-      Offset -0.24 0.71 0.45
+      Offset -0.262 0.2515 1.37
      }
      m_iColumns 5
      m_iRows 4
-     m_fColumnSpacing 0.12
-     m_fRowSpacing 0.12
+     m_fColumnSpacing 0.131
+     m_fRowSpacing 0.131
     }
    }
    m_bRandomTubeOrder 1
@@ -75,7 +75,7 @@ GenericEntity {
    m_fLoftAngle 45
   }
   MeshObject "{713AFE4EA7780CE9}" {
-   Object "{882394FF329F6DA2}Common/Models/Mech Back/Left_Right_4_Pod.xob"
+   Object "{3617324F5FB10517}Common/Models/Arsenal/RW_LRM20.xob"
   }
   Hierarchy "{8811EE3CD847E8B6}" {
   }

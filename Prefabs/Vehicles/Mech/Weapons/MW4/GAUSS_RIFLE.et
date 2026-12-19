@@ -1,6 +1,9 @@
 GenericEntity : "{8942F09222374843}Prefabs/Vehicles/Mech/Core/Mech_Module_Base.et" {
  ID "BFAA0842A7711814"
  components {
+  MeshObject "{65343E93B3B73516}" {
+   Object "{50817C0A5C44BDDB}Common/Models/Arsenal/RW_GAUSS_RIFLE.xob"
+  }
   RW_GaussWeapon "{0F7D60594254EA2D}" {
    m_sModuleId "GAUSS_RIFLE"
    m_sDisplayName "Gauss Rifle (Prototype)"
@@ -27,7 +30,7 @@ GenericEntity : "{8942F09222374843}Prefabs/Vehicles/Mech/Core/Mech_Module_Base.e
    m_Crosshair BFA_MechCrosshair "{6A9623AF75AD0095}" {
    }
    m_MuzzlePoint PointInfo "{6A9623AF4312783D}" {
-    Offset 0.0088 0.4332 0.4515
+    Offset 0 0.055 2.098
    }
    m_fShotsPerMinute 45
    m_iMagazineSize 40

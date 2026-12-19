@@ -1,6 +1,9 @@
 GenericEntity {
  ID "BFAA0477A7710C21"
  components {
+  MeshObject "{57577D0ECDFD2CD7}" {
+   Object "{FDA98BEBB6BBFC44}Common/Models/Arsenal/RW_PPC.xob"
+  }
   SignalsManagerComponent "{6A8C29F2D0FE85CF}" {
   }
   RW_PPCWeapon "{E0B3EAA1FF77BABB}" {
@@ -23,7 +26,7 @@ GenericEntity {
    m_fHeatPerShot 14
    m_eDamageKind ENERGY
    m_MuzzlePoint PointInfo "{6A9623ADCC4F7057}" {
-    Offset 0 0.8554 0.906
+    Offset 0 0.055 1.716
    }
    m_bAutoMuzzleFromBounds 0
    m_vMuzzleLocalOffset 0 0 0

@@ -33,7 +33,7 @@ GenericEntity {
    m_fInfantryArmourFloor 0.4
    m_fArmorPenetrationPercent 16
    m_MuzzlePoint PointInfo "{6A9623ADCC4F7057}" {
-    Offset -0.0225 0.5016 1.2873
+    Offset 0 0.055 2.036
    }
    m_bAutoMuzzleFromBounds 0
    m_vMuzzleLocalOffset 0 0 0
@@ -48,7 +48,7 @@ GenericEntity {
   Hierarchy "{6A8C29F2D0FE8424}" {
   }
   MeshObject "{6AAE3A1C02D08AA9}" {
-   Object "{45A0843E57D0C983}Common/Models/Mech Right Arm/Right_Turret_Arm.xob"
+   Object "{87F481456CCFA10D}Common/Models/Arsenal/RW_ER_LARGE_LASER.xob"
   }
  }
  coords 86.678 4.641 66.314

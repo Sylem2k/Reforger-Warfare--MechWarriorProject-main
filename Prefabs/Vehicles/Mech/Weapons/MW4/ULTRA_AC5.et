@@ -1,6 +1,9 @@
 GenericEntity : "{8942F09222374843}Prefabs/Vehicles/Mech/Core/Mech_Module_Base.et" {
  ID "BFAA0713A771146F"
  components {
+  MeshObject "{65343E93B3B73516}" {
+   Object "{D23B91463D6F12C0}Common/Models/Arsenal/RW_ULTRA_AC5.xob"
+  }
   RW_UltraAutocannon "{0F7D60594254EA2D}" {
    m_sModuleId "ULTRA_AC5"
    m_sDisplayName "Ultra AC/5 (Prototype)"
@@ -27,7 +30,7 @@ GenericEntity : "{8942F09222374843}Prefabs/Vehicles/Mech/Core/Mech_Module_Base.e
    m_Crosshair BFA_MechCrosshair "{6A9623AF75AD0095}" {
    }
    m_MuzzlePoint PointInfo "{6A9623AF4312783D}" {
-    Offset 0.0088 0.4332 0.4515
+    Offset 0 0.055 1.818
    }
    m_fShotsPerMinute 280
    m_iMagazineSize 40

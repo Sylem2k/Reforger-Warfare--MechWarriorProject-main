@@ -1,6 +1,9 @@
 GenericEntity : "{8942F09222374843}Prefabs/Vehicles/Mech/Core/Mech_Module_Base.et" {
  ID "BFAA057FA7710F93"
  components {
+  MeshObject "{65343E93B3B73516}" {
+   Object "{D6BD62F753E816CD}Common/Models/Arsenal/RW_AC2.xob"
+  }
   BFA_MechAutocannonModuleComponent "{0F7D60594254EA2D}" {
    m_sModuleId "AC2"
    m_sDisplayName "AC/2"
@@ -28,7 +31,7 @@ GenericEntity : "{8942F09222374843}Prefabs/Vehicles/Mech/Core/Mech_Module_Base.e
    m_Crosshair BFA_MechCrosshair "{6A9623AF75AD0095}" {
    }
    m_MuzzlePoint PointInfo "{6A9623AF4312783D}" {
-    Offset 0.0088 0.4332 0.4515
+    Offset 0 0.055 1.45
    }
    m_fShotsPerMinute 220
    m_iMagazineSize 40
