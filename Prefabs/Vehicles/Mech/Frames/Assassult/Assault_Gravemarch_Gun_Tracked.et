@@ -665,8 +665,8 @@ Vehicle {
    m_fCoolingPerSecond 28
   }
   CGS_MechRepairComponent "{6A001027D0000001}" {
-   m_bEnableTrackDamageTest 1
-   m_bEnableArmDamageTest 1
+   m_bEnableTrackDamageTest 0
+   m_bEnableArmDamageTest 0
    m_fRepairReach 5
    m_aRepairSites {
     CGS_MechRepairSite "{6A001027D0000002}" {

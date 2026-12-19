@@ -49,35 +49,35 @@ MetaFileClass {
    GeometryParams {
     GeometryParam UBX_door_left_back {
      SurfaceProperties {
-      "{536BF67B2052B869}material/metal.gamemat"
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
      }
      Mass 0
      Margin 0
     }
     GeometryParam UBX_door_left_front {
      SurfaceProperties {
-      "{536BF67B2052B869}material/metal.gamemat"
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
      }
      Mass 0
      Margin 0
     }
     GeometryParam UBX_door_right_back {
      SurfaceProperties {
-      "{536BF67B2052B869}material/metal.gamemat"
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
      }
      Mass 0
      Margin 0
     }
     GeometryParam UBX_door_right_front {
      SurfaceProperties {
-      "{536BF67B2052B869}material/metal.gamemat"
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
      }
      Mass 0
      Margin 0
     }
     GeometryParam UTM_base {
      SurfaceProperties {
-      "{5B2F51A1A6447CBD}frame.gamemat"
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
      }
      Mass 0
      Margin 0

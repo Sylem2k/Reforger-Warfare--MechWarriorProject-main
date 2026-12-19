@@ -134,10 +134,9 @@ class RW_MechArmWrenchRepairAction : RW_MechArmServiceActionBase
 		IEntity mech = GetOwner();
 		if (mech)
 			mech = mech.GetRootParent();
-		RW_MechBayComponent bay = RW_MechBayComponent.FindBayFor(mech);
-		if (bay)
-			repair.ServerRepairPartAtBay(m_iRepairSiteIndex, pUserEntity);
-		else
-			repair.ServerRepairPart(m_iRepairSiteIndex, pUserEntity, 0);
+		// Field actions cannot substitute for the authenticated service console.
+		if (RW_MechBayComponent.FindBayFor(mech))
+			return;
+		repair.ServerRepairPart(m_iRepairSiteIndex, pUserEntity, 0);
 	}
 }
