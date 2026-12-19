@@ -3,7 +3,7 @@ GenericEntity {
  components {
   SignalsManagerComponent "{6AAE3A0F3571C07A}" {
   }
-  CGS_Titan_Cannon "{6AAE3A0F3571C044}" {
+  RW_WarlordSiegeCannon "{6AAE3A0F3571C044}" {
    m_sModuleId "RIGHT_CANNON"
    m_sDisplayName "Right Cannon"
    m_sControlStation "DRIVER"
