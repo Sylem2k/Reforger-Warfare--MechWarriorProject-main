@@ -1,5 +1,5 @@
 MetaFileClass {
- Name "{33D70479FF3498E0}Prefabs/Vehicles/Mech/SampleMech.et"
+ Name "{5D762BCCAE1CE580}Prefabs/Vehicles/Mech/Frames/Light/Light_Mech_Base.et"
  Configurations {
   EntityTemplateResourceClass PC {
   }

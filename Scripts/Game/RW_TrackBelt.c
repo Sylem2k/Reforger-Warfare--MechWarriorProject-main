@@ -239,11 +239,13 @@ modded class BFA_MechMovementComponent
 		m_RWRight = null;
 	}
 
-	override void EOnFrame(IEntity owner, float timeSlice)
+	override void OnUpdate(float timeSlice)
 	{
+		IEntity owner = GetOwner();
+		if (!owner) return;
 		if (!m_RWCalibrated && GetLocomotionMode() == 1 && GetGame().InPlayMode())
 			RW_CalibrateTracks(owner);
-		super.EOnFrame(owner, timeSlice);
+		super.OnUpdate(timeSlice);
 		if (GetLocomotionMode() != 1 || System.IsConsoleApp() || !GetGame().InPlayMode()) return;
 		m_RWRangeCheck -= timeSlice;
 		if (m_RWRangeCheck <= 0)

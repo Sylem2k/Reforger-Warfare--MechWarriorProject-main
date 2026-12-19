@@ -577,7 +577,7 @@ modded class CGS_MWReferenceHUD
         m_wBridge = Rect(700, 84, m_Ink, -1);
         m_wPort = Rect(150, 62, m_Ink, -1);
         m_wStarboard = Rect(144, 34, m_Ink, -1);
-        m_wCourse = Rect(152, 28, m_Ink, -1);
+        m_wCourse = Rect(176, 28, m_Ink, -1);
         m_wRangePlate = Rect(98, 26, m_Ink, -1);
         m_wScanPlate = Rect(166, 26, m_Ink, -1);
         m_wVelocity = Text(140, 28, 18, m_Cyan);
@@ -747,8 +747,8 @@ modded class CGS_MWReferenceHUD
         string legText = "CENTER";
         if (relative > 0.5) legText = string.Format("R %1", Math.Round(relative));
         if (relative < -0.5) legText = string.Format("L %1", Math.Round(-relative));
-        Place(m_wCourse, cx - 76, arcY - 3);
-        Place(m_wWeaponAimLegend, cx - 59, arcY);
+        Place(m_wCourse, cx - 88, arcY - 3);
+        Place(m_wWeaponAimLegend, cx - 72, arcY);
         Show(m_wWeaponAimLegend, true);
         m_wWeaponAimLegend.SetText(chassisLabel + "  " + legText);
         BFA_MechControllerComponent pilot = BFA_MechControllerComponent.Cast(mech.FindComponent(BFA_MechControllerComponent));

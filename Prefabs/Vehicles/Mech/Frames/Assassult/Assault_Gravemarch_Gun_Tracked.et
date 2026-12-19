@@ -29,6 +29,7 @@ Vehicle {
    m_bShowStatus 1
   }
   BFA_MechControllerComponent "{6AB64C955AF35BCE}" {
+   m_bHidePilot 0
    MaxStartupTime 8
    m_sCrewStationId "DRIVER"
    m_iPrimaryWeaponGroup 1
@@ -62,7 +63,7 @@ Vehicle {
      m_sName "ARM"
      m_iClass 1
      m_sAimMountId "SENTINEL_LAS"
-     m_bBindExistingAimMount 1
+     m_bBindExistingAimMount 0
      m_iDefaultModuleId 0
      m_Point PointInfo "{6AB64C955AF35C31}" {
       Offset -1.8296 0.1426 -0.4025
@@ -940,7 +941,7 @@ Vehicle {
      SwitchSeatAction SCR_SwitchSeatAction "{6AB64C955AF35CDC}" {
      }
      PassengerPositionInfo EntitySlotInfo "{E503000000000075}" {
-      Offset -0.0217 0.6506 -0.0388
+      Offset 0 2.46 0
      }
      SkipCharacterDoorAnimationsFromSeat 1
      EjectUnconsciousAndDeadCharacters 1
@@ -1108,11 +1109,22 @@ Vehicle {
      Prefab "{C20261028C0DE001}Prefabs/Vehicles/Mech/Mech_Parts/CGS_HardpointMount_Damage.et"
      DisablePhysicsInteraction 1
     }
-    EntitySlotInfo Cockpit {
-     Offset 0 0.1143 0.1746
-     Angles 0 0 0
+    EntitySlotInfo Las_Cannon_Arm {
+     Offset -1.8296 0.1426 -0.4025
      MergePhysics 0
-     Prefab "{96D0BD05A703D475}Prefabs/Vehicles/Mech/Mech_Parts/Cock_pit.et"
+     Prefab "{E8A100000000B133}Prefabs/Vehicles/Mech/Weapons/Boss/Warlord_Blank_AimPivot.et"
+     DisablePhysicsInteraction 1
+    }
+    EntitySlotInfo Right_Arm_Mount {
+     Offset 1.409 0.733 -0.4025
+     MergePhysics 0
+     Prefab "{E8A100000000B133}Prefabs/Vehicles/Mech/Weapons/Boss/Warlord_Blank_AimPivot.et"
+     DisablePhysicsInteraction 1
+    }
+    EntitySlotInfo Cockpit {
+     Offset 0 2.46 0
+     MergePhysics 0
+     Prefab "{E09E192759930848}Common/Models/FlightDeck/FD_Gravemarch_Anvil.et"
      DisablePhysicsInteraction 1
     }
     EntitySlotInfo Torso {

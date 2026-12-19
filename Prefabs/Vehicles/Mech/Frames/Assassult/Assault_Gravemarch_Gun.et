@@ -29,6 +29,7 @@ Vehicle {
    m_bShowStatus 1
   }
   BFA_MechControllerComponent "{E503000000000008}" {
+   m_bHidePilot 0
    MaxStartupTime 8
    m_sCrewStationId "DRIVER"
    m_iPrimaryWeaponGroup 1
@@ -907,7 +908,7 @@ Vehicle {
      SwitchSeatAction SCR_SwitchSeatAction "{E503000000000074}" {
      }
      PassengerPositionInfo EntitySlotInfo "{E503000000000075}" {
-      Offset -0.0217 0.6506 -0.0388
+      Offset 0 2.46 0
      }
      SkipCharacterDoorAnimationsFromSeat 1
      EjectUnconsciousAndDeadCharacters 1
@@ -1088,10 +1089,9 @@ Vehicle {
      DisablePhysicsInteraction 1
     }
     EntitySlotInfo Cockpit {
-     Offset 0 0.1143 0.1746
-     Angles 0 0 0
+     Offset 0 2.46 0
      MergePhysics 0
-     Prefab "{96D0BD05A703D475}Prefabs/Vehicles/Mech/Mech_Parts/Cock_pit.et"
+     Prefab "{414F0206EFD649FD}Common/Models/FlightDeck/FD_Gravemarch_Gun.et"
      DisablePhysicsInteraction 1
     }
     EntitySlotInfo Torso {

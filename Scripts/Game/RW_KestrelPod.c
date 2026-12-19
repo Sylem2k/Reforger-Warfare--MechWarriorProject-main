@@ -73,14 +73,21 @@ modded class BFA_MechMovementComponent
 	protected ref Resource m_RWFan;
 	protected float m_RWFanCheck;
 
+	// Proxies interpolate the root but never compute terrain support.
+	[RplProp()] protected int m_RWClearanceDm;
+	[RplProp()] protected bool m_RWHold;
+	protected float m_RWNextSample;
+
 	// Height above the same support surface used by flight control.
 	float RW_GetHoverClearance()
 	{
+		if (!Replication.IsServer()) return m_RWClearanceDm * 0.1;
 		return Math.Max(0, GetOwner().GetOrigin()[1] - m_fFilteredSupportY - m_fBodyHeight);
 	}
 
 	bool RW_HoldingAltitude()
 	{
+		if (!Replication.IsServer()) return m_RWHold;
 		return m_bHoverAltitudeHoldActive;
 	}
 
@@ -103,10 +110,28 @@ modded class BFA_MechMovementComponent
 		m_RWStarboard = null;
 	}
 
-	override void EOnFrame(IEntity owner, float timeSlice)
+	override void OnUpdate(float timeSlice)
 	{
-		super.EOnFrame(owner, timeSlice);
-		if (GetLocomotionMode() != 2 || System.IsConsoleApp() || !GetGame().InPlayMode()) return;
+		IEntity owner = GetOwner();
+		if (!owner) return;
+		super.OnUpdate(timeSlice);
+		if (GetLocomotionMode() != 2 || !GetGame().InPlayMode()) return;
+		if (Replication.IsServer() && m_bSupportFilterInitialized)
+		{
+			m_RWNextSample -= timeSlice;
+			if (m_RWNextSample <= 0)
+			{
+				m_RWNextSample = 0.125;
+				int dm = Math.Round(RW_GetHoverClearance() * 10);
+				if (dm != m_RWClearanceDm || m_RWHold != m_bHoverAltitudeHoldActive)
+				{
+					m_RWClearanceDm = dm;
+					m_RWHold = m_bHoverAltitudeHoldActive;
+					Replication.BumpMe();
+				}
+			}
+		}
+		if (System.IsConsoleApp()) return;
 		m_RWFanCheck -= timeSlice;
 		if (m_RWFanCheck <= 0)
 		{

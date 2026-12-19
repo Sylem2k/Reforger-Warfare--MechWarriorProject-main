@@ -22,7 +22,14 @@ Vehicle {
    m_fReticleAimDistance 1000
    m_iLocalAimTickMs 16
   }
+  CGS_PilotHUDComponent "{36C50FB7B072AE8D}" {
+   m_bEnabled 1
+   m_bReferenceLayout 1
+   m_bShowRadar 1
+   m_bShowStatus 1
+  }
   BFA_MechControllerComponent "{6AAE3A15B74EC7A5}" {
+   m_bHidePilot 0
    MaxStartupTime 8
    m_sCrewStationId "DRIVER"
    m_iPrimaryWeaponGroup 1
@@ -517,6 +524,7 @@ Vehicle {
    m_fMinSwapTime 1
   }
   BFA_MechMovementComponent "{6AAE3A15B74EC635}" {
+   m_bWalkerADSteering 1
    m_aLegPairs {
     BFA_MechLegPair "{6AAE3A15B74EC63B}" {
      m_sLeftLegSlotName "Leg_L1"
@@ -723,8 +731,8 @@ Vehicle {
    Object "{528115F7F8BA3093}Common/Models/Titan_War_Lord/War_Lord_Body.xob"
   }
   RW_MechFrameComponent "{6AAE3A15B74EC677}" {
-   m_sFrameName "Judiciar - Missile"
-   m_eWeightClass HEAVY
+   m_sFrameName "War Lord"
+   m_eWeightClass TITAN
    m_fMaxTons 80
    m_fFrameTons 47
    m_aHardpoints {
@@ -824,7 +832,7 @@ Vehicle {
      SwitchSeatAction SCR_SwitchSeatAction "{6AAE3A15B74EC692}" {
      }
      PassengerPositionInfo EntitySlotInfo "{E50200000000006C}" {
-      Offset 0 1.5338 0
+      Offset 0 30.88 0
      }
      SkipCharacterDoorAnimationsFromSeat 1
      EjectUnconsciousAndDeadCharacters 1
@@ -839,7 +847,7 @@ Vehicle {
   }
   SCR_EditableVehicleComponent "{E50200000000006E}" : "{AC79C9DD1CF681B3}Prefabs/Editor/Components/Vehicle_SCR_EditableEntityComponent.ct" {
    m_UIInfo SCR_EditableVehicleUIInfo "{6AAE3A15B74EC698}" {
-    Name "Heavy Judiciar - Missile"
+    Name "Titan War Lord"
     Description "HEAVY test frame, 80 tons, 8 hardpoints, missile specialization. Temporary model."
     Icon "{A489F552FB7489C3}UI/Textures/Editor/EditableEntities/Characters/EditableEntity_Character_Custom.edds"
     IconSetName "US"
@@ -987,7 +995,9 @@ Vehicle {
      DisablePhysicsInteraction 1
     }
     EntitySlotInfo Cockpit {
+     Offset 0 30.88 0
      MergePhysics 0
+     Prefab "{73A9F5ECD2472234}Common/Models/FlightDeck/FD_WarLord_Titan.et"
      DisablePhysicsInteraction 1
     }
     EntitySlotInfo Torso {
