@@ -1,6 +1,9 @@
 GenericEntity {
  ID "BFAA09FDA7711D23"
  components {
+  MeshObject "{2617B6EB02E32F34}" {
+   Object "{BBE57736150B5CD2}Common/Models/Arsenal/RW_SRM4.xob"
+  }
   SignalsManagerComponent "{29134E6EA98E743B}" {
   }
   RW_SRMWeapon "{DC42798FEC45AC75}" {
@@ -32,7 +35,7 @@ GenericEntity {
     m_Color 0.2 1 0.4 0.9
    }
    m_MuzzlePoint PointInfo "{451DDF98D7EB63DF}" {
-    Offset 0 0.5 0.45
+    Offset 0 0.055 1.145
    }
    m_fMuzzleClearance 0.3
    m_iMagazineSize 16
@@ -53,12 +56,12 @@ GenericEntity {
    m_aTubeGrids {
     CGS_TubeGrid "{FC79D51C21EB17DE}" {
      m_FirstTube PointInfo "{06B0CAB245395573}" {
-      Offset -0.24 0.35 0.45
+      Offset -0.1965 0.055 1.145
      }
      m_iColumns 4
      m_iRows 1
-     m_fColumnSpacing 0.12
-     m_fRowSpacing 0.12
+     m_fColumnSpacing 0.131
+     m_fRowSpacing 0.131
     }
    }
    m_bRandomTubeOrder 1

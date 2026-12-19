@@ -63,11 +63,10 @@ Vehicle {
      m_sName "ARM"
      m_iClass 1
      m_sAimMountId "SENTINEL_LAS"
-     m_bBindExistingAimMount 1
+     m_bBindExistingAimMount 0
      m_iDefaultModuleId 9
      m_Point PointInfo "{6AA82E28A05CF9A8}" {
-      Offset -1.4989 0.7953 -0.4025
-      Angles 0 0 0
+      Offset -1.93 1.29 0.18
      }
      m_bRightSide 0
      m_sControlStation "DRIVER"
@@ -78,7 +77,7 @@ Vehicle {
      m_iClass 2
      m_iDefaultModuleId 0
      m_Point PointInfo "{6AA82E28A05CF9AF}" {
-      Offset 0.6482 1.1336 0
+      Offset 0 1.03 1.43
      }
      m_sControlStation "DRIVER"
      m_iWeaponGroup 2
@@ -89,7 +88,7 @@ Vehicle {
      m_sAimMountId "RIGHT_ARM_MOUNT"
      m_iDefaultModuleId 102
      m_Point PointInfo "{6AA82E28A05CF9B2}" {
-      Offset 1.5118 0.8039 -0.4025
+      Offset 1.93 1.29 0.18
      }
      m_bRightSide 1
      m_sControlStation "DRIVER"
@@ -100,8 +99,7 @@ Vehicle {
      m_iClass 3
      m_iDefaultModuleId 112
      m_Point PointInfo "{0881033FC144BBC0}" {
-      Offset 0.0037 0.6805 -1.4367
-      Angles 0 180 0
+      Offset -1.26 2.19 -0.48
      }
      m_sControlStation "DRIVER"
      m_iWeaponGroup 3
@@ -833,27 +831,32 @@ Vehicle {
   SlotManagerComponent "{6AA82E28A05F65CD}" {
    Slots {
     EntitySlotInfo MountHP_1 {
-     Offset 0.6482 1.1336 0
+     Offset 0 1.03 1.43
      MergePhysics 0
      Prefab "{C20261028C0DE001}Prefabs/Vehicles/Mech/Mech_Parts/CGS_HardpointMount_Damage.et"
      DisablePhysicsInteraction 1
     }
     EntitySlotInfo MountHP_3 {
-     Offset 0.0037 0.6805 -1.4367
+     Offset -1.26 2.19 -0.48
      MergePhysics 0
      Prefab "{C20261028C0DE001}Prefabs/Vehicles/Mech/Mech_Parts/CGS_HardpointMount_Damage.et"
      DisablePhysicsInteraction 1
     }
     EntitySlotInfo Arm_L {
-     Offset -1.4989 0.7953 -0.4025
+     Offset -1.93 1.29 0.18
      MergePhysics 0
      Prefab "{A0281028ABCD0501}Prefabs/Vehicles/Mech/Mech_Parts/CGS_ArmMount_Test_Left.et"
      DisablePhysicsInteraction 1
     }
     EntitySlotInfo Arm_R {
-     Offset 1.5118 0.8039 -0.4025
+     Offset 1.93 1.29 0.18
      MergePhysics 0
      Prefab "{A0281028ABCD0502}Prefabs/Vehicles/Mech/Mech_Parts/CGS_ArmMount_Test_Right.et"
+     DisablePhysicsInteraction 1
+    }
+    EntitySlotInfo ArsenalBridge {
+     MergePhysics 0
+     Prefab "{F491AFF757B6E21A}Common/Models/Arsenal/RW_Bridge_08.et"
      DisablePhysicsInteraction 1
     }
     EntitySlotInfo Cockpit {
@@ -885,12 +888,16 @@ Vehicle {
      Prefab "{61A846D7093FF826}Prefabs/Vehicles/Mech/Mech_Parts/Hip.et"
     }
     EntitySlotInfo Right_Arm_Mount {
-     Offset 0.882 0.4179 -0.4025
-     Prefab "{284CF67ECBD5978E}Prefabs/Vehicles/Mech/Mech_Parts/Right_Arm_Mount.et"
+     Offset 1.93 1.29 0.18
+     MergePhysics 0
+     Prefab "{E8A100000000B133}Prefabs/Vehicles/Mech/Weapons/Boss/Warlord_Blank_AimPivot.et"
+     DisablePhysicsInteraction 1
     }
     EntitySlotInfo Las_Cannon_Arm {
-     Offset -0.8961 0.4898 -0.4025
-     Prefab "{7B0F048CEF6B4439}Prefabs/Vehicles/Mech/Mech_Parts/Las_Cannon_Arm.et"
+     Offset -1.93 1.29 0.18
+     MergePhysics 0
+     Prefab "{E8A100000000B133}Prefabs/Vehicles/Mech/Weapons/Boss/Warlord_Blank_AimPivot.et"
+     DisablePhysicsInteraction 1
     }
     EntitySlotInfo Exhust {
      Offset -0.2859 0.6321 -0.7401

@@ -65,8 +65,8 @@ class RW_WarlordAuxiliaryBatteryComponent : ScriptComponent
     [Attribute("9.5", UIWidgets.Auto, "Maximum seconds between individual top-cannon attacks.", category: "Warlord Top Cannons")]
     protected float m_fTopCannonPauseMax;
 
-    protected CGS_Titan_Cannon m_pTopRight;
-    protected CGS_Titan_Cannon m_pTopLeft;
+    protected RW_WarlordSiegeCannon m_pTopRight;
+    protected RW_WarlordSiegeCannon m_pTopLeft;
     protected int m_iTopBindAttempts;
     protected bool m_bTopFireTickRunning;
     protected int m_iTopRightNextMs;
@@ -134,8 +134,8 @@ class RW_WarlordAuxiliaryBatteryComponent : ScriptComponent
 
             if (!m_pTopRight && rightSlot && rightSlot.GetAttachedEntity())
             {
-                m_pTopRight = CGS_Titan_Cannon.Cast(
-                    rightSlot.GetAttachedEntity().FindComponent(CGS_Titan_Cannon));
+                m_pTopRight = RW_WarlordSiegeCannon.Cast(
+                    rightSlot.GetAttachedEntity().FindComponent(RW_WarlordSiegeCannon));
                 if (m_pTopRight)
                     m_pTopRight.BindToHardpoint(GetOwner(), TOP_RIGHT_VIRTUAL_HARDPOINT,
                         "WARLORD_TOP_RIGHT", BFA_EMechHardpointClass.UTILITY, "DRIVER", 2);
@@ -143,8 +143,8 @@ class RW_WarlordAuxiliaryBatteryComponent : ScriptComponent
 
             if (!m_pTopLeft && leftSlot && leftSlot.GetAttachedEntity())
             {
-                m_pTopLeft = CGS_Titan_Cannon.Cast(
-                    leftSlot.GetAttachedEntity().FindComponent(CGS_Titan_Cannon));
+                m_pTopLeft = RW_WarlordSiegeCannon.Cast(
+                    leftSlot.GetAttachedEntity().FindComponent(RW_WarlordSiegeCannon));
                 if (m_pTopLeft)
                     m_pTopLeft.BindToHardpoint(GetOwner(), TOP_LEFT_VIRTUAL_HARDPOINT,
                         "WARLORD_TOP_LEFT", BFA_EMechHardpointClass.UTILITY, "DRIVER", 2);
@@ -169,7 +169,7 @@ class RW_WarlordAuxiliaryBatteryComponent : ScriptComponent
         }
         else if ((!m_pTopRight || !m_pTopLeft) && m_iTopBindAttempts >= 40)
         {
-            Print("[RW WARLORD CANNON] One or both Cannon_top slots are missing or have no CGS_Titan_Cannon.", LogLevel.WARNING);
+            Print("[RW WARLORD CANNON] One or both Cannon_top slots are missing or have no RW_WarlordSiegeCannon.", LogLevel.WARNING);
         }
     }
 
@@ -204,29 +204,11 @@ class RW_WarlordAuxiliaryBatteryComponent : ScriptComponent
         vector targetPoint = RW_WarlordCoverVisibility.AimPoint(target);
         int now = System.GetTickCount();
 
-        if (m_pTopRight && m_pTopRight.IsBoundToHardpoint() && now >= m_iTopRightNextMs)
-        {
-            IEntity gunRight = m_pTopRight.GetOwner();
-            if (gunRight && RW_WarlordCoverVisibility.IsClear(
-                GetOwner(), gunRight, gunRight.GetOrigin(), targetPoint, target))
-            {
-                m_pTopRight.ServerTriggerDown(null);
-                m_pTopRight.ServerTriggerUp(null);
-                m_iTopRightNextMs = now + NextTopCannonDelayMs();
-            }
-        }
+        if (m_pTopRight && now >= m_iTopRightNextMs && m_pTopRight.FireAtDriverTarget(target, targetPoint, director))
+            m_iTopRightNextMs = now + NextTopCannonDelayMs();
 
-        if (m_pTopLeft && m_pTopLeft.IsBoundToHardpoint() && now >= m_iTopLeftNextMs)
-        {
-            IEntity gunLeft = m_pTopLeft.GetOwner();
-            if (gunLeft && RW_WarlordCoverVisibility.IsClear(
-                GetOwner(), gunLeft, gunLeft.GetOrigin(), targetPoint, target))
-            {
-                m_pTopLeft.ServerTriggerDown(null);
-                m_pTopLeft.ServerTriggerUp(null);
-                m_iTopLeftNextMs = now + NextTopCannonDelayMs();
-            }
-        }
+        if (m_pTopLeft && now >= m_iTopLeftNextMs && m_pTopLeft.FireAtDriverTarget(target, targetPoint, director))
+            m_iTopLeftNextMs = now + NextTopCannonDelayMs();
     }
 
     protected void BuildBattery()
@@ -668,7 +650,7 @@ class RW_WarlordBossWeaponRouterComponent : BFA_MechWeaponComponent
         if (!module)
             return false;
 
-        if (RW_WarlordBossAutocannon.Cast(module) || CGS_Titan_Cannon.Cast(module))
+        if (RW_WarlordBossAutocannon.Cast(module) || RW_WarlordSiegeCannon.Cast(module))
             return true;
 
         // This class also handles energy Omni beams; exclude those.
