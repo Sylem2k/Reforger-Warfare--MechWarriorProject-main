@@ -2,7 +2,7 @@ GenericEntity {
  ID "7EC2702700040001"
  components {
   MeshObject "{7EC2702700040002}" {
-   Object "{F9131464C5F179D7}Common/Models/Mech Hover/CGS_HoverPad_R.xob"
+   Object "{09AD973441CB0208}Common/Models/RW_Kestrel_R.xob"
   }
   SoundComponent "{A2710C2700000401}" {
    Filenames {
@@ -38,7 +38,8 @@ GenericEntity {
    Geometries {
     PhysicsBoxGeometry Box {
      LayerPreset "VehicleFireView"
-     Extents 0.9 0.55 1.4
+     Offset 0 -0.31 0
+     Extents 1.28 0.68 2.94
     }
    }
   }

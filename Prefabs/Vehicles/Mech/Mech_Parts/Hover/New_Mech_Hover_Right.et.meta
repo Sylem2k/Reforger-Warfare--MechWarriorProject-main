@@ -1,5 +1,5 @@
 MetaFileClass {
- Name "{A233B9FCF4E68697}Prefabs/Vehicles/Mech/Mech_Parts/New_Mech_Hover_Right.et"
+ Name "{A233B9FCF4E68697}Prefabs/Vehicles/Mech/Mech_Parts/Hover/New_Mech_Hover_Right.et"
  Configurations {
   EntityTemplateResourceClass PC {
   }

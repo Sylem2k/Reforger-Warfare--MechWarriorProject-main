@@ -22,7 +22,14 @@ Vehicle {
    m_fReticleAimDistance 1000
    m_iLocalAimTickMs 16
   }
+  CGS_PilotHUDComponent "{02D60CAE4FCE495F}" {
+   m_bEnabled 1
+   m_bReferenceLayout 1
+   m_bShowRadar 1
+   m_bShowStatus 1
+  }
   BFA_MechControllerComponent "{71B56E9E073AA322}" {
+   m_bHidePilot 0
    MaxStartupTime 8
    m_sCrewStationId "DRIVER"
    m_iPrimaryWeaponGroup 1
@@ -487,6 +494,9 @@ Vehicle {
    m_fMinSwapTime 1
   }
   BFA_MechMovementComponent "{D0BC139A1180B07A}" {
+   m_bWalkerHipDrive 1
+   m_bWalkerHipWaistFollow 1
+   m_fWalkerHipWaistLimit 90
    m_aLegPairs {
     BFA_MechLegPair "{FCDAB1E40374C4C3}" {
      m_sLeftLegSlotName "Leg_L1"
@@ -593,6 +603,13 @@ Vehicle {
    m_bV2GroundRelease 1
    m_fV2ReleaseHeight 1.2
    m_fV2ReleaseDelay 0.08
+  }
+  CGS_HipTwistComponent "{8E163638E39B4919}" {
+   m_sHipSlot "Hip"
+   m_aLegSlots {
+    "Leg_L1"
+    "Leg_R1"
+   }
   }
   CGS_TorsoTwistComponent "{81AA74EF32745ABD}" {
    m_TorsoPivotPoint PointInfo "{C627000000050004}" {
@@ -759,7 +776,7 @@ Vehicle {
      SwitchSeatAction SCR_SwitchSeatAction "{3DC8F885EB8CB5DD}" {
      }
      PassengerPositionInfo EntitySlotInfo "{AA2648B4F4C2245D}" {
-      Offset 0 1.5338 0
+      Offset 0 2.46 0
      }
      SkipCharacterDoorAnimationsFromSeat 1
      EjectUnconsciousAndDeadCharacters 1
@@ -904,7 +921,9 @@ Vehicle {
      DisablePhysicsInteraction 1
     }
     EntitySlotInfo Cockpit {
+     Offset 0 2.46 0
      MergePhysics 0
+     Prefab "{8869E010C100A3D2}Common/Models/FlightDeck/FD_Warden_Salvo.et"
      DisablePhysicsInteraction 1
     }
     EntitySlotInfo Torso {

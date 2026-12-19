@@ -22,7 +22,14 @@ Vehicle {
    m_fReticleAimDistance 1000
    m_iLocalAimTickMs 16
   }
+  CGS_PilotHUDComponent "{D07A90AA982AF2C8}" {
+   m_bEnabled 1
+   m_bReferenceLayout 1
+   m_bShowRadar 1
+   m_bShowStatus 1
+  }
   BFA_MechControllerComponent "{6AB626E9E54A14D3}" {
+   m_bHidePilot 0
    MaxStartupTime 8
    m_sCrewStationId "DRIVER"
    m_iPrimaryWeaponGroup 1
@@ -56,7 +63,7 @@ Vehicle {
      m_iClass 1
      m_sAimMountId "SENTINEL_LAS"
      m_bBindExistingAimMount 1
-     m_iDefaultModuleId 0
+     m_iDefaultModuleId 13
      m_Point PointInfo "{6AB626E9E54A1780}" {
       Offset -2.4512 1.7157 -0.4026
      }
@@ -78,7 +85,7 @@ Vehicle {
      m_sName "RIGHT_ARM"
      m_iClass 1
      m_sAimMountId "RIGHT_ARM_MOUNT"
-     m_iDefaultModuleId 0
+     m_iDefaultModuleId 102
      m_Point PointInfo "{6AB626E9E54A1792}" {
       Offset 2.3513 1.8111 -0.1826
      }
@@ -89,7 +96,7 @@ Vehicle {
     BFA_MechHardpointDefinition "{6AB626E9E54A1790}" {
      m_sName "BACK_L"
      m_iClass 3
-     m_iDefaultModuleId 0
+     m_iDefaultModuleId 112
      m_Point PointInfo "{6AB626E9E54A1796}" {
       Offset -1.0012 2.5307 -1.0776
       Angles 0 -180 0
@@ -691,7 +698,7 @@ Vehicle {
    Object "{8EB3D751DE396B39}Common/Models/Mech Body/Med/Mech_Med_Body.xob"
   }
   RW_MechFrameComponent "{6AB626E9E54A165D}" {
-   m_sFrameName "Warden - Alt"
+   m_sFrameName "Warden - Tracked"
    m_eWeightClass MEDIUM
    m_fMaxTons 55
    m_aHardpoints {
@@ -780,7 +787,7 @@ Vehicle {
      SwitchSeatAction SCR_SwitchSeatAction "{6AB626E9E54A16EC}" {
      }
      PassengerPositionInfo EntitySlotInfo "{AA2648B4F4C2245D}" {
-      Offset 0 0.6294 0
+      Offset 0 2.46 0
      }
      SkipCharacterDoorAnimationsFromSeat 1
      EjectUnconsciousAndDeadCharacters 1
@@ -918,6 +925,14 @@ Vehicle {
      Prefab "{C20261028C0DE001}Prefabs/Vehicles/Mech/Mech_Parts/HardPoint_Dmg_Points/CGS_HardpointMount_Damage.et"
      DisablePhysicsInteraction 1
     }
+    EntitySlotInfo Right_Arm_Mount {
+     Offset 0.882 0.4179 -0.4025
+     Prefab "{284CF67ECBD5978E}Prefabs/Vehicles/Mech/Mech_Parts/Right_Arm_Mount.et"
+    }
+    EntitySlotInfo Las_Cannon_Arm {
+     Offset -0.8961 0.4898 -0.4025
+     Prefab "{7B0F048CEF6B4439}Prefabs/Vehicles/Mech/Mech_Parts/Las_Cannon_Arm.et"
+    }
     EntitySlotInfo Arm_L {
      Offset -2.4512 1.7157 -0.4026
      MergePhysics 0
@@ -931,9 +946,9 @@ Vehicle {
      DisablePhysicsInteraction 1
     }
     EntitySlotInfo Cockpit {
-     Offset 0 0.1425 0.1714
+     Offset 0 2.46 0
      MergePhysics 0
-     Prefab "{96D0BD05A703D475}Prefabs/Vehicles/Mech/Mech_Parts/CockPits/Cock_pit.et"
+     Prefab "{7C344736231B17A0}Common/Models/FlightDeck/FD_Warden_Bastion.et"
      DisablePhysicsInteraction 1
     }
     EntitySlotInfo Torso {

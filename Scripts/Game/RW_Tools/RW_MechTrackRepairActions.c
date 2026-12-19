@@ -135,7 +135,7 @@ class RW_MechTrackWrenchRepairAction : RW_MechTrackServiceActionBase
 	{
 		if (!CanBeShownScript(user))
 		{
-			SetCannotPerformReason("Stand next to this track while the mech is stationary");
+			SetCannotPerformReason("Stand beside the stationary mech to repair this part");
 			return false;
 		}
 		if (!RW_MechWrench.HasToolCached(user, m_sTool))
@@ -167,16 +167,15 @@ class RW_MechTrackWrenchRepairAction : RW_MechTrackServiceActionBase
 		if (!Replication.IsServer() || !RW_MechWrench.HasTool(pUserEntity, m_sTool))
 			return;
 		CGS_MechRepairComponent repair = GetRepair();
-		if (!repair)
+		if (!repair || !repair.IsLocomotionSite(m_iRepairSiteIndex))
 			return;
 		// Determine bay status on the server, never from client action text.
 		IEntity mech = GetOwner();
 		if (mech)
 			mech = mech.GetRootParent();
-		RW_MechBayComponent bay = RW_MechBayComponent.FindBayFor(mech);
-		if (bay)
-			repair.ServerRepairPartAtBay(m_iRepairSiteIndex, pUserEntity);
-		else
-			repair.ServerRepairPart(m_iRepairSiteIndex, pUserEntity, 0);
+		// Field actions cannot substitute for the authenticated service console.
+		if (RW_MechBayComponent.FindBayFor(mech))
+			return;
+		repair.ServerRepairPart(m_iRepairSiteIndex, pUserEntity, 0);
 	}
 }

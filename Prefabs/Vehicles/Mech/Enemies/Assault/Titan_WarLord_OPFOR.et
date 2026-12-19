@@ -983,7 +983,7 @@ Vehicle {
   }
   RW_MechFrameComponent "{E60F000000000061}" {
    m_sFrameName "Titan Warlord - Siege Overlord"
-   m_eWeightClass ASSAULT
+   m_eWeightClass TITAN
    m_fMaxTons 4000
    m_fFrameTons 170
    m_aHardpoints {

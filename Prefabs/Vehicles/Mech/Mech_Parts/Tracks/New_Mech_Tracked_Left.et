@@ -2,7 +2,7 @@ GenericEntity {
  ID "6AB65DBA80CD57FB"
  components {
   MeshObject "{6AB65DBA80CD5635}" {
-   Object "{6A673BE677191F67}Common/Models/Mech Track/CGS_Track_L.xob"
+   Object "{D75CB519FB98AD42}Common/Models/RW_Bastion_L.xob"
   }
   SoundComponent "{A2710C2700000101}" {
    Filenames {
@@ -35,7 +35,8 @@ GenericEntity {
    Geometries {
     PhysicsBoxGeometry Box {
      LayerPreset "VehicleFireView"
-     Extents 0.9 1.2 2.6
+     Offset 0 -0.59 0
+     Extents 0.94 1.37 3.18
     }
    }
   }
@@ -50,7 +51,7 @@ GenericEntity {
      m_fHullShare 0.25
      m_sDisplayName "TRACK LEFT"
      m_bKeepRepairableAtCriticalHP 1
-     m_bLogHits 1
+     m_bLogHits 0
      m_eHudSection AUTO
     }
    }

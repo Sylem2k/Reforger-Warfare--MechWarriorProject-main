@@ -1,0 +1,10 @@
+GenericEntity {
+ ID "DB469112FCA0BCE1"
+ components {
+  MeshObject "{ECB36FBBC8CD8751}" {
+   Object "{A7D9FC50E525FC41}Common/Models/RW_TreadShoe.xob"
+  }
+  Hierarchy "{D1794304644A7D02}" {
+  }
+ }
+}

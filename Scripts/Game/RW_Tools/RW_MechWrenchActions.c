@@ -38,6 +38,7 @@ class RW_MechWrench
 
 	// Cache for HasToolCached (the action prompt asks every frame; the inventory scan is slow).
 	protected static IEntity s_pCachedUser;
+	protected static ResourceName s_sCachedTool;
 	protected static bool s_bCachedHasTool;
 	protected static float s_fCachedUntil;
 
@@ -49,11 +50,18 @@ class RW_MechWrench
 		float now = 0;
 		if (GetGame() && GetGame().GetWorld())
 			now = GetGame().GetWorld().GetWorldTime() * 0.001;
-		if (user == s_pCachedUser && now < s_fCachedUntil)
+		if (user == s_pCachedUser && tool == s_sCachedTool && now < s_fCachedUntil)
 			return s_bCachedHasTool;
 		s_pCachedUser = user;
+		s_sCachedTool = tool;
 		s_fCachedUntil = now + 0.5;
 		s_bCachedHasTool = HasTool(user, tool);
+		if (!s_bCachedHasTool && !Replication.IsServer() && GuidOf(tool) == GuidOf(DEFAULT_TOOL))
+		{
+			SCR_PlayerController local = SCR_PlayerController.Cast(GetGame().GetPlayerController());
+			if (local)
+				s_bCachedHasTool = local.RW_WrenchHint(user);
+		}
 		return s_bCachedHasTool;
 	}
 
@@ -464,5 +472,50 @@ class RW_MechLabOpenAction : RW_MechWrenchActionBase
 		if (pUserEntity != SCR_PlayerController.GetLocalControlledEntity())
 			return;
 		RW_MechLabMenu.OpenFor(pOwnerEntity.GetRootParent());
+	}
+}
+
+// Non-streamed inventory items can be missing from the local prompt scan.
+// Only the owner receives this short-lived hint. Repair execution still checks inventory on the server.
+modded class SCR_PlayerController
+{
+	protected int m_iRWNextWrenchCheck;
+	protected int m_iRWWrenchValidUntil;
+	protected int m_iRWNextWrenchReply;
+	protected IEntity m_pRWWrenchUser;
+
+	bool RW_WrenchHint(IEntity user)
+	{
+		if (!user || user != GetControlledEntity() || Replication.IsServer())
+			return false;
+
+		int now = System.GetTickCount();
+		if (now >= m_iRWNextWrenchCheck)
+		{
+			m_iRWNextWrenchCheck = now + 500;
+			Rpc(RW_RpcAsk_Wrench);
+		}
+		return user == m_pRWWrenchUser && now < m_iRWWrenchValidUntil;
+	}
+
+	[RplRpc(RplChannel.Reliable, RplRcver.Server)]
+	protected void RW_RpcAsk_Wrench()
+	{
+		int now = System.GetTickCount();
+		if (now < m_iRWNextWrenchReply)
+			return;
+		m_iRWNextWrenchReply = now + 350;
+		IEntity user = GetControlledEntity();
+		bool hasTool = user && RW_MechWrench.HasTool(user, RW_MechWrench.DEFAULT_TOOL);
+		Rpc(RW_RpcDo_Wrench, hasTool);
+	}
+
+	[RplRpc(RplChannel.Reliable, RplRcver.Owner)]
+	protected void RW_RpcDo_Wrench(bool hasTool)
+	{
+		m_pRWWrenchUser = GetControlledEntity();
+		m_iRWWrenchValidUntil = 0;
+		if (hasTool)
+			m_iRWWrenchValidUntil = System.GetTickCount() + 1500;
 	}
 }

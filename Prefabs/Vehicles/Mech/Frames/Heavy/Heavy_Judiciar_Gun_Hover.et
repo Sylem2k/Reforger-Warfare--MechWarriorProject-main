@@ -22,7 +22,14 @@ Vehicle {
    m_fReticleAimDistance 1000
    m_iLocalAimTickMs 16
   }
+  CGS_PilotHUDComponent "{D07A90AA982AF2C3}" {
+   m_bEnabled 1
+   m_bReferenceLayout 1
+   m_bShowRadar 1
+   m_bShowStatus 1
+  }
   BFA_MechControllerComponent "{6AB64D2E7122EB6B}" {
+   m_bHidePilot 0
    MaxStartupTime 8
    m_sCrewStationId "DRIVER"
    m_iPrimaryWeaponGroup 1
@@ -56,7 +63,7 @@ Vehicle {
      m_sName "ARM"
      m_iClass 1
      m_sAimMountId "SENTINEL_LAS"
-     m_bBindExistingAimMount 1
+     m_bBindExistingAimMount 0
      m_iDefaultModuleId 0
      m_Point PointInfo "{6AB64D2E7122EB7C}" {
       Offset -0.8961 0.4898 -0.4025
@@ -834,7 +841,7 @@ Vehicle {
      SwitchSeatAction SCR_SwitchSeatAction "{6AB64D2E71215DF3}" {
      }
      PassengerPositionInfo EntitySlotInfo "{E50100000000006C}" {
-      Offset 0.0811 0.0134 0.0833
+      Offset 0 2.46 0
      }
      SkipCharacterDoorAnimationsFromSeat 1
      EjectUnconsciousAndDeadCharacters 1
@@ -996,11 +1003,22 @@ Vehicle {
      Prefab "{A0281028ABCD0502}Prefabs/Vehicles/Mech/Mech_Parts/CGS_ArmMount_Test_Right.et"
      DisablePhysicsInteraction 1
     }
-    EntitySlotInfo Cockpit {
-     Offset 0.0291 0.232 -0.5784
-     Angles -25.6657 2.2906 0
+    EntitySlotInfo Las_Cannon_Arm {
+     Offset -0.8961 0.4898 -0.4025
      MergePhysics 0
-     Prefab "{C49BCEA0ACB48275}Prefabs/Vehicles/Mech/Mech_Parts/Heavy_Cock_Pit.et"
+     Prefab "{E8A100000000B133}Prefabs/Vehicles/Mech/Weapons/Boss/Warlord_Blank_AimPivot.et"
+     DisablePhysicsInteraction 1
+    }
+    EntitySlotInfo Right_Arm_Mount {
+     Offset 0.882 0.4179 -0.4025
+     MergePhysics 0
+     Prefab "{E8A100000000B133}Prefabs/Vehicles/Mech/Weapons/Boss/Warlord_Blank_AimPivot.et"
+     DisablePhysicsInteraction 1
+    }
+    EntitySlotInfo Cockpit {
+     Offset 0 2.46 0
+     MergePhysics 0
+     Prefab "{96ECC2B967BDC1FF}Common/Models/FlightDeck/FD_Judiciar_Glide.et"
      DisablePhysicsInteraction 1
     }
     EntitySlotInfo Torso {
@@ -1011,13 +1029,13 @@ Vehicle {
     EntitySlotInfo HoverPad_R1 {
      Offset 0.8214 -0.8656 0.3085
      MergePhysics 0
-     Prefab "{A233B9FCF4E68697}Prefabs/Vehicles/Mech/Mech_Parts/New_Mech_Hover_Right.et"
+     Prefab "{A233B9FCF4E68697}Prefabs/Vehicles/Mech/Mech_Parts/Hover/New_Mech_Hover_Right.et"
      DisablePhysicsInteraction 1
     }
     EntitySlotInfo HoverPad_L1 {
      Offset -0.7886 -0.7234 0.3735
      MergePhysics 0
-     Prefab "{A233B9FCF4E68696}Prefabs/Vehicles/Mech/Mech_Parts/New_Mech_Hover_Left.et"
+     Prefab "{A233B9FCF4E68696}Prefabs/Vehicles/Mech/Mech_Parts/Hover/New_Mech_Hover_Left.et"
      DisablePhysicsInteraction 1
     }
     EntitySlotInfo Hip {

@@ -22,7 +22,14 @@ Vehicle {
    m_fReticleAimDistance 1000
    m_iLocalAimTickMs 16
   }
+  CGS_PilotHUDComponent "{D07A90AA982AF2C5}" {
+   m_bEnabled 1
+   m_bReferenceLayout 1
+   m_bShowRadar 1
+   m_bShowStatus 1
+  }
   BFA_MechControllerComponent "{6AB64C954031B80E}" {
+   m_bHidePilot 0
    MaxStartupTime 8
    m_sCrewStationId "DRIVER"
    m_iPrimaryWeaponGroup 1
@@ -740,7 +747,7 @@ Vehicle {
      SwitchSeatAction SCR_SwitchSeatAction "{6AB64C95403233AD}" {
      }
      PassengerPositionInfo EntitySlotInfo "{7605FF85E13CCCA9}" {
-      Offset -0.2744 0.6628 -0.7231
+      Offset 0 3.48 0
      }
      SkipCharacterDoorAnimationsFromSeat 1
      EjectUnconsciousAndDeadCharacters 1
@@ -873,9 +880,9 @@ Vehicle {
      DisablePhysicsInteraction 1
     }
     EntitySlotInfo Cockpit {
-     Offset -0.2603 0.9664 -0.8235
+     Offset 0 3.48 0
      MergePhysics 0
-     Prefab "{DD267E74E9C56DB0}Prefabs/Vehicles/Mech/Mech_Parts/Light_Cock_Pit.et"
+     Prefab "{5475E433BEE882AE}Common/Models/FlightDeck/FD_Hamer_Skimmer.et"
      DisablePhysicsInteraction 1
     }
     EntitySlotInfo Torso {
@@ -886,13 +893,13 @@ Vehicle {
     EntitySlotInfo HoverPad_R1 {
      Offset 1.0781 -0.8991 -0.8333
      MergePhysics 0
-     Prefab "{A233B9FCF4E68697}Prefabs/Vehicles/Mech/Mech_Parts/New_Mech_Hover_Right.et"
+     Prefab "{A233B9FCF4E68697}Prefabs/Vehicles/Mech/Mech_Parts/Hover/New_Mech_Hover_Right.et"
      DisablePhysicsInteraction 1
     }
     EntitySlotInfo HoverPad_L1 {
      Offset -1.3406 -0.7979 -0.5877
      MergePhysics 0
-     Prefab "{A233B9FCF4E68696}Prefabs/Vehicles/Mech/Mech_Parts/New_Mech_Hover_Left.et"
+     Prefab "{A233B9FCF4E68696}Prefabs/Vehicles/Mech/Mech_Parts/Hover/New_Mech_Hover_Left.et"
      DisablePhysicsInteraction 1
     }
     EntitySlotInfo Hip {

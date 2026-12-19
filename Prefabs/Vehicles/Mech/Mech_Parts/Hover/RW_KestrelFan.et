@@ -1,0 +1,10 @@
+GenericEntity {
+ ID "F04A51B486CA8FC7"
+ components {
+  MeshObject "{ECB36FBBC8CD8751}" {
+   Object "{8E3632FB3CF8997D}Common/Models/RW_KestrelFan.xob"
+  }
+  Hierarchy "{D1794304644A7D02}" {
+  }
+ }
+}
