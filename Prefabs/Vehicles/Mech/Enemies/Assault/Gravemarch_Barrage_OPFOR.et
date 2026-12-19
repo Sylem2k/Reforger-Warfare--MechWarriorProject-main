@@ -1,0 +1,79 @@
+Vehicle : "{B6F0C0A020260004}Prefabs/Vehicles/Mech/Frames/Assassult/Assault_Gravemarch_Missile.et" {
+ ID "83BAA1980EF61CE7"
+ components {
+  CGS_MechBrainComponent "{CA26B00000010071}" {
+   m_bEnabled 1
+   m_bDrive 1
+   m_bGunners 1
+   m_eMode HUNT
+   m_sFaction "USSR"
+   m_bCompanionEnabled 0
+   m_eFireMode FIRE_AT_WILL
+   m_bFollowGroupMode 0
+   m_fPatrolRadius 70
+   m_fPatrolPause 4
+   m_fHuntRadius 750
+   m_fLeash 975
+  }
+  BFA_MechAICrewComponent "{E504000000000006}" {
+   m_bFireAllGroups 1
+  }
+  BFA_MechHardpointComponent "{E50400000000000C}" {
+   m_aHardpoints {
+    BFA_MechHardpointDefinition "{E50400000000000D}" {
+     m_iDefaultModuleId 15
+    }
+    BFA_MechHardpointDefinition "{E50400000000000F}" {
+     m_iDefaultModuleId 0
+    }
+    BFA_MechHardpointDefinition "{E504000000000011}" {
+     m_iDefaultModuleId 15
+    }
+    BFA_MechHardpointDefinition "{E504000000000013}" {
+     m_iDefaultModuleId 9
+    }
+    BFA_MechHardpointDefinition "{E504000000000015}" {
+     m_iDefaultModuleId 9
+    }
+    BFA_MechHardpointDefinition "{E504000000000017}" {
+     m_iDefaultModuleId 101
+    }
+    BFA_MechHardpointDefinition "{E504000000000019}" {
+     m_iDefaultModuleId 113
+    }
+    BFA_MechHardpointDefinition "{E50400000000001B}" {
+     m_iDefaultModuleId 113
+    }
+    BFA_MechHardpointDefinition "{E50400000000001D}" {
+     m_iDefaultModuleId 8
+    }
+    BFA_MechHardpointDefinition "{E50400000000001F}" {
+     m_iDefaultModuleId 8
+    }
+    BFA_MechHardpointDefinition "{E504000000000021}" {
+     m_iDefaultModuleId 112
+    }
+    BFA_MechHardpointDefinition "{E504000000000023}" {
+     m_iDefaultModuleId 112
+    }
+   }
+  }
+  RW_MechFrameComponent "{E504000000000060}" {
+   m_sFrameName "Gravemarch - Barrage"
+  }
+  SCR_EditableVehicleComponent "{E50400000000007A}" {
+   m_UIInfo SCR_EditableVehicleUIInfo "{E50400000000007B}" {
+    Name "OPFOR Gravemarch - Barrage"
+    Description "Assault Walker / HUNT / ER Medium Laser, ER Medium Laser, LRM-10, LRM-10, AC2, SRM6, SRM6, LRM-5, LRM-5, SRM4, SRM4"
+    IconSetName "USSR"
+    m_sFaction "USSR"
+    m_aAutoLabels {
+     FACTION_USSR SIZE_M
+    }
+   }
+  }
+  SCR_VehicleFactionAffiliationComponent "{E504000000000086}" {
+   "faction affiliation" "USSR"
+  }
+ }
+}

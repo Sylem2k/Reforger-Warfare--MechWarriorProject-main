@@ -1,0 +1,14 @@
+GenericEntity : "{BFAA06FDA7710D55}Prefabs/Vehicles/Mech/Weapons/MW4/SMALL_PULSE_LASER.et" {
+ ID "9D761AA6A55D4BE9"
+ components {
+  MeshObject "{E2026102800000A7}" {
+   Object "{0C4874AEE790EB30}Common/Models/OmniForge/OF_17.xob"
+  }
+  RW_PulseLaserWeapon "{E0B3EAA1FF77BABB}" {
+   m_MuzzlePoint PointInfo "{6A9623ADCC4F7057}" {
+    Offset 0 0 0.93148
+   }
+  }
+ }
+ scale 1
+}

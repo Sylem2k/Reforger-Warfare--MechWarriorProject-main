@@ -10,11 +10,11 @@ GenericEntity {
    m_vParkingOffset 0 0 0
    m_aFrames {
     RW_BayFrameEntry "{6D351B2848CDE0A6}" {
-     m_sName "Cricket Gun"
+     m_sName "Cricket"
      m_sPrefab "{33D70479FF3498E0}Prefabs/Vehicles/Mech/Frames/Medium/SampleMech.et"
     }
     RW_BayFrameEntry "{5C2E91A07B3D4F18}" {
-     m_sName "Cricket (Light - Alt)"
+     m_sName "Cricket Alt"
      m_sPrefab "{D8B39EAE0BB68001}Prefabs/Vehicles/Mech/Frames/Light/Light_Mech_Frame_B.et"
     }
     RW_BayFrameEntry "{6AB817BA6B1B9EF1}" {
@@ -22,11 +22,11 @@ GenericEntity {
      m_sPrefab "{2917CB126F6B6F88}Prefabs/Vehicles/Mech/Frames/Light/Light_Mech_Frame_Tracked.et"
     }
     RW_BayFrameEntry "{6AB817BA73AA4F80}" {
-     m_sName "Cricket Hover"
+     m_sName "Hamer Hover"
      m_sPrefab "{431525BE9AD0C40B}Prefabs/Vehicles/Mech/Frames/Light/Light_Mech_Frame_Hover.et"
     }
     RW_BayFrameEntry "{6E6016EC8D41D2BE}" {
-     m_sName "Warden (Medium)"
+     m_sName "Warden"
      m_sPrefab "{464C756F1E1D8F1E}Prefabs/Vehicles/Mech/Frames/Medium/Med_Mech_Base.et"
     }
     RW_BayFrameEntry "{A41D6F3C29E85B07}" {
@@ -34,44 +34,48 @@ GenericEntity {
      m_sPrefab "{223347F0F553E85B}Prefabs/Vehicles/Mech/Frames/Medium/Med_Mech_Frame_B.et"
     }
     RW_BayFrameEntry "{6AB817BA78ADF216}" {
-     m_sName "Warden - Tracked - Gun"
+     m_sName "Warden Tracked"
      m_sPrefab "{8502A8F9143803B8}Prefabs/Vehicles/Mech/Frames/Medium/Med_Mech_Frame_Tracked.et"
     }
     RW_BayFrameEntry "{6AB817BA41266569}" {
-     m_sName "Warden - Hover - Missile"
+     m_sName "Warden Hover"
      m_sPrefab "{4220812838528A42}Prefabs/Vehicles/Mech/Frames/Medium/Med_Mech_Frame_Hover.et"
     }
     RW_BayFrameEntry "{BA71000020260001}" {
-     m_sName "Heavy Judiciar - Gun"
+     m_sName "Judiciar Gun"
      m_sPrefab "{B6F0C0A020260001}Prefabs/Vehicles/Mech/Frames/Heavy/Heavy_Judiciar_Gun.et"
     }
     RW_BayFrameEntry "{BA71000020260002}" {
-     m_sName "Heavy Judiciar - Missile"
+     m_sName "Judiciar Missile"
      m_sPrefab "{B6F0C0A020260002}Prefabs/Vehicles/Mech/Frames/Heavy/Heavy_Judiciar_Missile.et"
     }
     RW_BayFrameEntry "{6AB817BA56098F76}" {
-     m_sName "Heavy Judiciar - Hover- Gun"
+     m_sName "Judiciar Hover"
      m_sPrefab "{7D74221909EB7DEA}Prefabs/Vehicles/Mech/Frames/Heavy/Heavy_Judiciar_Gun_Hover.et"
     }
     RW_BayFrameEntry "{6AB817BA4C4E9DBD}" {
-     m_sName "Heavy Judiciar - Tracked -M"
+     m_sName "Judiciar Tracked"
      m_sPrefab "{46545A48AD2732E6}Prefabs/Vehicles/Mech/Frames/Heavy/Heavy_Judiciar_Gun_Tracked.et"
     }
     RW_BayFrameEntry "{BA71000020260003}" {
-     m_sName "Assault Gravemarch-G"
+     m_sName "Gravemarch Gun"
      m_sPrefab "{B6F0C0A020260003}Prefabs/Vehicles/Mech/Frames/Assassult/Assault_Gravemarch_Gun.et"
     }
     RW_BayFrameEntry "{BA71000020260004}" {
-     m_sName "Assault Gravemarch-M"
+     m_sName "Gravemarch Missile"
      m_sPrefab "{B6F0C0A020260004}Prefabs/Vehicles/Mech/Frames/Assassult/Assault_Gravemarch_Missile.et"
     }
     RW_BayFrameEntry "{6AB817BB9E85770D}" {
-     m_sName "Assault Gravemarch-Tracked_G"
+     m_sName "Gravemarch Tracked"
      m_sPrefab "{87EA5222BF2670A6}Prefabs/Vehicles/Mech/Frames/Assassult/Assault_Gravemarch_Gun_Tracked.et"
     }
     RW_BayFrameEntry "{6AB817BA6274116D}" {
-     m_sName "Assault Gravemarch-Hover_M"
+     m_sName "Gravemarch Hover"
      m_sPrefab "{9C2752184FA09715}Prefabs/Vehicles/Mech/Frames/Assassult/Assault_Gravemarch_Gun_Hover.et"
+    }
+    RW_BayFrameEntry "{C4ABFA6348A67120}" {
+     m_sName "Test Frame"
+     m_sPrefab "{5D762BCCAE1CE580}Prefabs/Vehicles/Mech/Frames/Light/Light_Mech_Base.et"
     }
    }
    m_fBuildCooldown 20

@@ -1,0 +1,14 @@
+GenericEntity : "{BFAA0891A7711231}Prefabs/Vehicles/Mech/Weapons/MW4/ER_PPC.et" {
+ ID "FE9D06E86924F6CF"
+ components {
+  MeshObject "{65343E93B3B73516}" {
+   Object "{2048DE48E9B45FC5}Common/Models/OmniForge/OF_119.xob"
+  }
+  RW_PPCWeapon "{E0B3EAA1FF77BABB}" {
+   m_MuzzlePoint PointInfo "{6A9623ADCC4F7057}" {
+    Offset 0 0 2.15801
+   }
+  }
+ }
+ scale 1
+}

@@ -1,0 +1,14 @@
+GenericEntity : "{9B26F6D6DB5836BB}Prefabs/Vehicles/Mech/Mech_Parts/Laser_Missile_Arm.et" {
+ ID "72E5CC49D7EFE66C"
+ components {
+  MeshObject "{78A056B7AE7579CF}" {
+   Object "{C42BCA09B7DA5D76}Common/Models/OmniForge/OF_4.xob"
+  }
+  CGS_Titan_Missile "{2F4368D62B6D589B}" {
+   m_MuzzlePoint PointInfo "{D898155089C261FB}" {
+    Offset 0 0 1.13
+   }
+  }
+ }
+ scale 1
+}

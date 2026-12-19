@@ -1,0 +1,14 @@
+GenericEntity : "{BFAA0A25A771170D}Prefabs/Vehicles/Mech/Weapons/MW4/AC10.et" {
+ ID "4A40CDCD628390CB"
+ components {
+  MeshObject "{65343E93B3B73516}" {
+   Object "{85F9CAD3806CCC4B}Common/Models/OmniForge/OF_103.xob"
+  }
+  BFA_MechAutocannonModuleComponent "{0F7D60594254EA2D}" {
+   m_MuzzlePoint PointInfo "{6A9623AF4312783D}" {
+    Offset 0 0 2.32589
+   }
+  }
+ }
+ scale 1
+}

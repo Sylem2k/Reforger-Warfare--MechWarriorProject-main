@@ -1,0 +1,14 @@
+GenericEntity : "{BFAA0504A7710742}Prefabs/Vehicles/Mech/Weapons/MW4/SMALL_LASER.et" {
+ ID "B8FB3F8391078BD1"
+ components {
+  MeshObject "{E2026102800000A6}" {
+   Object "{5F73357A154285FA}Common/Models/OmniForge/OF_12.xob"
+  }
+  RW_LaserWeapon "{E0B3EAA1FF77BABB}" {
+   m_MuzzlePoint PointInfo "{6A9623ADCC4F7057}" {
+    Offset 0 0 0.87679
+   }
+  }
+ }
+ scale 1
+}

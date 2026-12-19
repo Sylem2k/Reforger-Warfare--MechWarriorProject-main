@@ -2,6 +2,7 @@
 class RW_TrackBelt
 {
 	IEntity pod;
+	bool tandem;
 	vector rest[4];
 	vector lastPosition;
 	float phase;
@@ -27,13 +28,16 @@ class RW_TrackBelt
 	void BuildWheels()
 	{
 		Resource hub = Resource.Load("{5BFF24C38083A41C}Prefabs/Vehicles/Mech/Mech_Parts/Tracks/RW_BastionHub.et");
-		if (!hub || !hub.IsValid()) return;
+		if (tandem || (pod.GetPrefabData() && pod.GetPrefabData().GetPrefabName().Contains("MF_Bogie"))) hub = Resource.Load("{ACDA3B2742EE1C12}Common/Models/MediumFleet/MF_Hub.et");
+        if (!hub || !hub.IsValid()) return;
 		side = 1;
 		if (rest[3][0] < 0) side = -1;
 		EntitySpawnParams params = new EntitySpawnParams();
 		params.TransformMode = ETransformMode.WORLD;
 		params.Transform[3] = pod.GetOrigin();
-		for (int i = 0; i < 5; i++)
+		int wheelCount = 5;
+		if (tandem) wheelCount = 10;
+		for (int i = 0; i < wheelCount; i++)
 		{
 			IEntity wheel = GetGame().SpawnEntityPrefab(hub, pod.GetWorld(), params);
 			if (!wheel) break;
@@ -50,9 +54,11 @@ class RW_TrackBelt
 		roadAngle += travel / 0.209;
 		endAngle -= Math.Floor(endAngle / 6.2831853) * 6.2831853;
 		roadAngle -= Math.Floor(roadAngle / 6.2831853) * 6.2831853;
-		foreach (int index, IEntity wheel : hubs)
+		foreach (int wheelIndex, IEntity wheel : hubs)
 		{
 			if (!wheel) continue;
+			int index = wheelIndex;
+			if (index >= 5) index -= 5;
 			float angle = roadAngle;
 			float radiusScale = 0.209 / 0.37;
 			float height = -0.90;
@@ -70,7 +76,14 @@ class RW_TrackBelt
 			rot[0] = Vector(side * radiusScale, 0, 0);
 			rot[1] = Vector(0, c, sn);
 			rot[2] = Vector(0, -side * sn, side * c);
-			rot[3] = Vector(side * 0.401, height, z);
+			float edge = 0.401;
+			if (tandem)
+			{
+				edge = 0.811;
+				if (wheelIndex < 5) z -= 1.68;
+				else z += 1.68;
+			}
+			rot[3] = Vector(side * edge, height, z);
 			wheel.SetLocalTransform(rot);
 			wheel.Update();
 		}
@@ -79,12 +92,15 @@ class RW_TrackBelt
 	void Build(IEntity track, Resource model)
 	{
 		pod = track;
+		tandem = pod.GetPrefabData() && pod.GetPrefabData().GetPrefabName().Contains("AF_Bogie");
 		pod.GetLocalTransform(rest);
 		lastPosition = pod.GetOrigin();
 		EntitySpawnParams params = new EntitySpawnParams();
 		params.TransformMode = ETransformMode.WORLD;
 		params.Transform[3] = lastPosition;
-		for (int i = 0; i < COUNT; i++)
+		int linkCount = COUNT;
+		if (tandem) linkCount *= 2;
+		for (int i = 0; i < linkCount; i++)
 		{
 			IEntity shoe = GetGame().SpawnEntityPrefab(model, pod.GetWorld(), params);
 			if (!shoe) break;
@@ -111,7 +127,9 @@ class RW_TrackBelt
 		foreach (int i, IEntity shoe : shoes)
 		{
 			if (!shoe) continue;
-			float s = phase + i * LOOP / COUNT;
+			int shoeIndex = i;
+			if (shoeIndex >= COUNT) shoeIndex -= COUNT;
+			float s = phase + shoeIndex * LOOP / COUNT;
 			if (s >= LOOP) s -= LOOP;
 			float z;
 			float angle = 0;
@@ -138,6 +156,11 @@ class RW_TrackBelt
 			mat[0] = "1 0 0";
 			mat[1] = Vector(0, c, sn);
 			mat[2] = Vector(0, -sn, c);
+			if (tandem)
+			{
+				if (i < COUNT) z -= 1.68;
+				else z += 1.68;
+			}
 			mat[3] = Vector(0, -0.67 + RADIUS * c, z);
 			shoe.SetLocalTransform(mat);
 			shoe.Update();
@@ -257,7 +280,9 @@ modded class BFA_MechMovementComponent
 			if (range > 105) RW_ClearBelts();
 			else if (range < 85)
 			{
-				if (!m_RWLink) m_RWLink = Resource.Load("{BA7621AFE3B61B31}Prefabs/Vehicles/Mech/Mech_Parts/Tracks/RW_TreadShoe.et");
+				if (!m_RWLink && owner.GetPrefabData() && owner.GetPrefabData().GetPrefabName().Contains("Assault_Gravemarch_Gun_Tracked")) m_RWLink = Resource.Load("{CD483ED8B60374E5}Common/Models/AssaultFleet/AF_Cleat.et");
+				if (!m_RWLink && owner.GetPrefabData() && (owner.GetPrefabData().GetPrefabName().Contains("Med_Mech_Frame_Tracked") || owner.GetPrefabData().GetPrefabName().Contains("Heavy_Judiciar_Gun_Tracked"))) m_RWLink = Resource.Load("{FE68ABF1D2DAAA34}Common/Models/MediumFleet/MF_Cleat.et");
+                if (!m_RWLink) m_RWLink = Resource.Load("{BA7621AFE3B61B31}Prefabs/Vehicles/Mech/Mech_Parts/Tracks/RW_TreadShoe.et");
 				if (!m_RWLink || !m_RWLink.IsValid()) return;
 				if (!m_RWLeft) m_RWLeft = RW_CreateBelt(owner, "Track_L1");
 				if (!m_RWRight) m_RWRight = RW_CreateBelt(owner, "Track_R1");

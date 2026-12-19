@@ -21,8 +21,8 @@ AudioClass {
    outState 8203
    outStatePort 79879
   }
-  SoundClass "7178" {
-   id 7178
+  SoundClass "318473" {
+   id 318473
    name "SOUND_SHOT_2"
    comment "Warlord original Warlord Heavy Cannon B"
    version 5
@@ -32,15 +32,15 @@ AudioClass {
     ConnectionsClass "con:64" {
      id 64
      links {
-      ConnectionClass "3091:65" {
-       id 3091
+      ConnectionClass "321554:65" {
+       id 321554
        port 65
       }
      }
     }
    }
    outState 8203
-   outStatePort 79880
+   outStatePort 79879
   }
  }
  mixers {
@@ -60,13 +60,8 @@ AudioClass {
        id 7177
        port 65
       }
-     }
-    }
-    ConnectionsClass "con:79880" {
-     id 79880
-     links {
-      ConnectionClass "7178:65" {
-       id 7178
+      ConnectionClass "318473:65" {
+       id 318473
        port 65
       }
      }
@@ -128,8 +123,8 @@ AudioClass {
     7 0
    }
   }
-  ShaderClass "3091" {
-   id 3091
+  ShaderClass "321554" {
+   id 321554
    name "Shader Warlord Heavy Cannon B"
    version 5
    tl 241.818 156.182
@@ -137,8 +132,8 @@ AudioClass {
     ConnectionsClass "con:0" {
      id 0
      links {
-      ConnectionClass "5149:65" {
-       id 5149
+      ConnectionClass "329756:65" {
+       id 329756
        port 65
       }
      }
@@ -146,8 +141,8 @@ AudioClass {
     ConnectionsClass "con:1" {
      id 1
      links {
-      ConnectionClass "4116:65" {
-       id 4116
+      ConnectionClass "323603:65" {
+       id 323603
        port 65
       }
      }
@@ -155,8 +150,8 @@ AudioClass {
     ConnectionsClass "con:2" {
      id 2
      links {
-      ConnectionClass "6166:65" {
-       id 6166
+      ConnectionClass "325653:65" {
+       id 325653
        port 65
       }
      }
@@ -164,8 +159,8 @@ AudioClass {
     ConnectionsClass "con:64" {
      id 64
      links {
-      ConnectionClass "2053:65" {
-       id 2053
+      ConnectionClass "327684:65" {
+       id 327684
        port 65
       }
      }
@@ -206,8 +201,8 @@ AudioClass {
     }
    }
   }
-  AmplitudeClass "4116" {
-   id 4116
+  AmplitudeClass "323603" {
+   id 323603
    name "Amplitude Warlord Heavy Cannon B"
    version 5
    tl 250 -25
@@ -244,8 +239,8 @@ AudioClass {
    tl 242.727 -136.364
    enableDistanceAtt 1
   }
-  FrequencyClass "6166" {
-   id 6166
+  FrequencyClass "325653" {
+   id 325653
    name "Frequency Warlord Heavy Cannon B"
    version 5
    tl 242.727 61.636
@@ -266,8 +261,8 @@ AudioClass {
     }
    }
   }
-  BankLocalClass "2053" {
-   id 2053
+  BankLocalClass "327684" {
+   id 327684
    name "Warlord Heavy Cannon B"
    version 7
    tl 0 168
@@ -288,8 +283,8 @@ AudioClass {
    tl 246 -297.909
    spatialFactor 1
   }
-  SpatialityClass "5149" {
-   id 5149
+  SpatialityClass "329756" {
+   id 329756
    name "Spatiality Warlord Heavy Cannon B"
    version 5
    tl 246 -99.909

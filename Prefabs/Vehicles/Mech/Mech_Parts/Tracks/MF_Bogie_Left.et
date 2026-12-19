@@ -1,0 +1,64 @@
+GenericEntity {
+ ID "F4052DF1A1424A58"
+ components {
+  MeshObject "{6AB65DBA80CD5635}" {
+   Object "{5BD9051535153FE9}Common/Models/MediumFleet/MF_Bogie.xob"
+  }
+  SoundComponent "{A2710C2700000101}" {
+   Filenames {
+    "{D21496B618117D7B}Sounds/Tracked.acp"
+    "{8B7D7D9A72F30BAD}Sounds/SampleMech.acp"
+   }
+  }
+  SCR_SoundDataComponent "{A2710C2700000102}" {
+   m_aAudioSourceConfiguration {
+    SCR_AudioSourceConfiguration "{A2710C2700000103}" {
+     m_sSoundProject "{D21496B618117D7B}Sounds/Tracked.acp"
+     m_sSoundEventName "SOUND_MECH_TRACK_CLANK"
+    }
+    SCR_AudioSourceConfiguration "{A2710C2700000104}" {
+     m_sSoundProject "{D21496B618117D7B}Sounds/Tracked.acp"
+     m_sSoundEventName "SOUND_MECH_TRACK_RUMBLE"
+    }
+       SCR_AudioSourceConfiguration "{A2710C2700020001}" {
+     m_sSoundProject "{8B7D7D9A72F30BAD}Sounds/SampleMech.acp"
+     m_sSoundEventName "SOUND_MECH_STEP"
+    }
+}
+  }
+  SignalsManagerComponent "{6AB65DBA80CD57C1}" {
+  }
+  // TEST: projectile/vehicle fire collider covering this track entity.
+  // Tune Extents against the actual track silhouette in Workbench before production.
+  RigidBody "{6A27010C00000111}" {
+   Gravity 0
+   Geometries {
+    PhysicsBoxGeometry Box {
+     LayerPreset "VehicleFireView"
+     Offset 0 -0.59 0
+     Extents 0.94 1.37 3.18
+    }
+   }
+  }
+  SCR_DamageManagerComponent "{6A27010C00000101}" {
+   "Additional hit zones" {
+    BFA_MechPartHitZone Locomotion {
+     HZDefault 1
+     MaxHealth 700
+     DamageReduction 2
+     DamageThreshold 1
+     m_ePart LEG
+     m_fHullShare 0.25
+     m_sDisplayName "TRACK LEFT"
+     m_bKeepRepairableAtCriticalHP 1
+     m_bLogHits 0
+     m_eHudSection AUTO
+    }
+   }
+  }
+  RplComponent "{6AB65DBA80CD5609}" {
+  }
+  Hierarchy "{6AB65DBA80CE9395}" {
+  }
+ }
+}

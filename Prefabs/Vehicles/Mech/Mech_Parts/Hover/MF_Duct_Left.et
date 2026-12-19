@@ -1,0 +1,66 @@
+GenericEntity {
+ ID "FBEA709A272E4E48"
+ components {
+  MeshObject "{6AB65961C9BE81BA}" {
+   Object "{72B8A9F63913897C}Common/Models/MediumFleet/MF_Duct.xob"
+  }
+  SoundComponent "{A2710C2700000301}" {
+   Filenames {
+    "{4B8D1AB9C2FD05BE}Sounds/Hover.acp"
+    "{8B7D7D9A72F30BAD}Sounds/SampleMech.acp"
+   }
+  }
+  SCR_SoundDataComponent "{A2710C2700000302}" {
+   m_aAudioSourceConfiguration {
+    SCR_AudioSourceConfiguration "{A2710C2700000303}" {
+     m_sSoundProject "{4B8D1AB9C2FD05BE}Sounds/Hover.acp"
+     m_sSoundEventName "SOUND_MECH_HOVER_IDLE"
+    }
+    SCR_AudioSourceConfiguration "{A2710C2700000304}" {
+     m_sSoundProject "{4B8D1AB9C2FD05BE}Sounds/Hover.acp"
+     m_sSoundEventName "SOUND_MECH_HOVER_IDLE_PULSE"
+    }
+    SCR_AudioSourceConfiguration "{A2710C2700000305}" {
+     m_sSoundProject "{4B8D1AB9C2FD05BE}Sounds/Hover.acp"
+     m_sSoundEventName "SOUND_MECH_HOVER_THRUST"
+    }
+       SCR_AudioSourceConfiguration "{A2710C2700020003}" {
+     m_sSoundProject "{8B7D7D9A72F30BAD}Sounds/SampleMech.acp"
+     m_sSoundEventName "SOUND_MECH_STEP"
+    }
+}
+  }
+  SignalsManagerComponent "{6AB65961C9BE81A3}" {
+  }
+  // Broad projectile collider on the hover pad. Tune extents in Workbench.
+  RigidBody "{A0281028ABCD8801}" {
+   Gravity 0
+   Geometries {
+    PhysicsBoxGeometry Box {
+     LayerPreset "VehicleFireView"
+     Offset 0 -0.31 0
+     Extents 1.58 0.69 3.22
+    }
+   }
+  }
+  SCR_DamageManagerComponent "{6A27010C00000103}" {
+   "Additional hit zones" {
+    BFA_MechPartHitZone Locomotion {
+     HZDefault 1
+     MaxHealth 700
+     DamageReduction 2
+     DamageThreshold 1
+     m_ePart LEG
+     m_fHullShare 0.25
+     m_sDisplayName "HOVER PAD LEFT"
+     m_eHudSection AUTO
+     m_bKeepRepairableAtCriticalHP 1
+    }
+   }
+  }
+  RplComponent "{6AB65961C9BE818C}" {
+  }
+  Hierarchy "{6AB65961C9BE8192}" {
+  }
+ }
+}

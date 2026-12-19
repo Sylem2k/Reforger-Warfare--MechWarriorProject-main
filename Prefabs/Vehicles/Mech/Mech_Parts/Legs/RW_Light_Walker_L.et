@@ -1,0 +1,135 @@
+GenericEntity {
+ ID "EA2718F3563805D2"
+ components {
+  SignalsManagerComponent "{6A98589DB046FAF2}" {
+  }
+  SoundComponent "{6A98589DB046FD2E}" {
+   Filenames {
+    "{8B7D7D9A72F30BAD}Sounds/SampleMech.acp"
+   }
+  }
+  BFA_MechLegComponent "{6A98589DB046FD2D}" {
+   m_bReverseKneeSweep 1
+   m_fStepHeight 0.26
+   m_fSwingFraction 0.47
+   m_fStrideLength 2.85
+   m_fMaxFootLead 1.16
+   m_fObstacleStepHeight 3
+   m_LastBone PointInfo "{6A98589DB046FD31}" {
+    PivotID "J3"
+   }
+  }
+  MeshObject "{6A98589DB046FD34}" {
+   Object "{77528A0BDECB2351}Common/Models/LightFleet/Strider_L.xob"
+   RainOccluder 0
+   WetnessOccluder 0
+   ReceiveLight 0
+  }
+  RigidBody "{6A98589DB046FD3B}" {
+   Gravity 0
+   Geometries {
+    PhysicsBoxGeometry asd {
+     LayerPreset "VehicleFireView"
+     Offset 0 1.5 -0.23
+     Extents 0.86 3.07 1.28
+    }
+   }
+  }
+  SCR_DamageManagerComponent "{6A98589DB046FD3D}" {
+   "Additional hit zones" {
+    BFA_MechPartHitZone Leg {
+     HZDefault 1
+     MaxHealth 800
+     DamageReduction 2
+     DamageThreshold 1
+     "Melee multiplier" 0.01
+     "Kinetic multiplier" 0.1
+     "Fragmentation multiplier" 0.05
+     "Explosive multiplier" 1
+     "Incendiary multiplier" 0.5
+     m_fHullShare 0.6
+     m_bKeepRepairableAtCriticalHP 1
+    }
+   }
+  }
+  SCR_SoundDataComponent "{6A98589DB046FD00}" {
+   m_aAudioSourceConfiguration {
+    SCR_AudioSourceConfiguration "{6A98589DB046FD05}" {
+     m_sSoundProject "{8B7D7D9A72F30BAD}Sounds/SampleMech.acp"
+     m_sSoundEventName "SOUND_MECH_STEP"
+    }
+    SCR_AudioSourceConfiguration "{A32D7454A0F2D180}" {
+     m_sSoundProject "{8B7D7D9A72F30BAD}Sounds/SampleMech.acp"
+     m_sSoundEventName "SOUND_MECH_STEP_0"
+    }
+    SCR_AudioSourceConfiguration "{E5C077EA1E18CCDB}" {
+     m_sSoundProject "{8B7D7D9A72F30BAD}Sounds/SampleMech.acp"
+     m_sSoundEventName "SOUND_MECH_STEP_1"
+    }
+    SCR_AudioSourceConfiguration "{96C03352ECE7E930}" {
+     m_sSoundProject "{8B7D7D9A72F30BAD}Sounds/SampleMech.acp"
+     m_sSoundEventName "SOUND_MECH_STEP_2"
+    }
+    SCR_AudioSourceConfiguration "{7F111503685F5A83}" {
+     m_sSoundProject "{8B7D7D9A72F30BAD}Sounds/SampleMech.acp"
+     m_sSoundEventName "SOUND_MECH_STEP_3"
+    }
+    SCR_AudioSourceConfiguration "{53C67E230FBFF0E0}" {
+     m_sSoundProject "{8B7D7D9A72F30BAD}Sounds/SampleMech.acp"
+     m_sSoundEventName "SOUND_MECH_STEP_4"
+    }
+    SCR_AudioSourceConfiguration "{4A434770ECECFFD9}" {
+     m_sSoundProject "{8B7D7D9A72F30BAD}Sounds/SampleMech.acp"
+     m_sSoundEventName "SOUND_MECH_STEP_5"
+    }
+    SCR_AudioSourceConfiguration "{C2F436E1005EF743}" {
+     m_sSoundProject "{8B7D7D9A72F30BAD}Sounds/SampleMech.acp"
+     m_sSoundEventName "SOUND_MECH_STEP_6"
+    }
+    SCR_AudioSourceConfiguration "{A1799E9ED67F032D}" {
+     m_sSoundProject "{8B7D7D9A72F30BAD}Sounds/SampleMech.acp"
+     m_sSoundEventName "SOUND_MECH_WET_0"
+    }
+    SCR_AudioSourceConfiguration "{2311B481497DC5B5}" {
+     m_sSoundProject "{8B7D7D9A72F30BAD}Sounds/SampleMech.acp"
+     m_sSoundEventName "SOUND_MECH_WET_1"
+    }
+    SCR_AudioSourceConfiguration "{14CD1102C9D003F1}" {
+     m_sSoundProject "{8B7D7D9A72F30BAD}Sounds/SampleMech.acp"
+     m_sSoundEventName "SOUND_MECH_WET_2"
+    }
+    SCR_AudioSourceConfiguration "{031039865AE61207}" {
+     m_sSoundProject "{8B7D7D9A72F30BAD}Sounds/SampleMech.acp"
+     m_sSoundEventName "SOUND_MECH_WET_3"
+    }
+    SCR_AudioSourceConfiguration "{0B8CC68260A0D3C7}" {
+     m_sSoundProject "{8B7D7D9A72F30BAD}Sounds/SampleMech.acp"
+     m_sSoundEventName "SOUND_MECH_SERVO_0"
+    }
+    SCR_AudioSourceConfiguration "{87996A6D911F24C9}" {
+     m_sSoundProject "{8B7D7D9A72F30BAD}Sounds/SampleMech.acp"
+     m_sSoundEventName "SOUND_MECH_SERVO_1"
+    }
+    SCR_AudioSourceConfiguration "{EDB85FB837B8874A}" {
+     m_sSoundProject "{8B7D7D9A72F30BAD}Sounds/SampleMech.acp"
+     m_sSoundEventName "SOUND_MECH_SERVO_2"
+    }
+    SCR_AudioSourceConfiguration "{5A2B3AE582691DAD}" {
+     m_sSoundProject "{8B7D7D9A72F30BAD}Sounds/SampleMech.acp"
+     m_sSoundEventName "SOUND_MECH_SERVO_3"
+    }
+   }
+  }
+  AnimationControllerComponent "{6A98589DB046FD0B}" {
+   AnimGraph "{087ADD06D87386F4}Anims/Workspaces/Mech/IK_Arm.agr"
+   AnimInstance "{E51088DDC47AD41A}Anims/Workspaces/Mech/IK_Arm.asi"
+   StartNode "IK Chain to IK Target"
+   AnimUpdate EOnFrame
+  }
+  RplComponent "{6A98589DB046FD0E}" {
+  }
+  Hierarchy "{6A98589DB046FD0F}" {
+  }
+ }
+ coords 81.219 6.491 65.398
+}

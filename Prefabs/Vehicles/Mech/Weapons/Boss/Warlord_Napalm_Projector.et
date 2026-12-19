@@ -41,7 +41,8 @@ GenericEntity {
    m_fDamageVsInfantry 0.8
    m_fDamageVsVehicles 0.4
    m_fInfantryArmourFloor 0
-   m_fCgsArmorPiercing 0
+   m_eCgsAmmo INCENDIARY
+   m_fCgsArmorPiercing -1
    m_fCrewShareKinetic 0
    m_fCrewShareExplosive 0
    m_bKillCrewOnDestroy 0

@@ -9,16 +9,23 @@ class RW_KestrelPod
 	float rpm;
 	float pitch;
 	float bank;
+    bool armored;
+	bool triple;
 
 	void Attach(IEntity entity, Resource model, float direction)
 	{
 		pad = entity;
+        armored = pad.GetPrefabData() && pad.GetPrefabData().GetPrefabName().Contains("MF_Duct");
+		triple = pad.GetPrefabData() && pad.GetPrefabData().GetPrefabName().Contains("AF_Duct");
+		if (triple) armored = true;
 		side = direction;
 		pad.GetLocalTransform(rest);
 		EntitySpawnParams p = new EntitySpawnParams();
 		p.TransformMode = ETransformMode.WORLD;
 		p.Transform[3] = pad.GetOrigin();
-		for (int i = 0; i < 2; i++)
+		int fanCount = 2;
+		if (triple) fanCount = 3;
+		for (int i = 0; i < fanCount; i++)
 		{
 			IEntity rotor = GetGame().SpawnEntityPrefab(model, pad.GetWorld(), p);
 			if (!rotor) break;
@@ -45,8 +52,17 @@ class RW_KestrelPod
 		rpm += (targetRPM - rpm) * blend;
 		angle += dt * rpm * 6;
 		angle -= Math.Floor(angle / 360) * 360;
-		pitch += (-7 * thrust + 3 * turn * side - pitch) * blend;
+		if (armored)
+        {
+            float damping = dt / (0.39 + dt);
+            pitch += (Math.Clamp(-4 * thrust + 1.1 * turn * side,-4.5,4.5) - pitch) * damping;
+            bank += (Math.Clamp(-3 * lateral - 1.2 * turn,-3.5,3.5) - bank) * damping;
+        }
+        else
+        {
+        pitch += (-7 * thrust + 3 * turn * side - pitch) * blend;
 		bank += (-6 * lateral - 3 * turn - bank) * blend;
+        }
 		vector tilt[4], pose[4];
 		Math3D.AnglesToMatrix(Vector(0, pitch, bank), tilt);
 		tilt[3] = vector.Zero;
@@ -56,10 +72,12 @@ class RW_KestrelPod
 		foreach (int i, IEntity rotor : fans)
 		{
 			if (!rotor) continue;
-			float end = 2 * i - 1;
+			float end = -1;
+			if (i == 1) end = 1;
 			vector spin[4];
 			Math3D.AnglesToMatrix(Vector(angle * end * side, 0, 0), spin);
 			spin[3] = Vector(0, -0.32, 0.81 * end);
+			if (triple) spin[3] = Vector(0, -0.32, 1.68 * (i - 1));
 			rotor.SetLocalTransform(spin);
 			rotor.Update();
 		}
@@ -142,7 +160,8 @@ modded class BFA_MechMovementComponent
 			if (range > 130) RW_ClearFans();
 			else if (range < 110)
 			{
-				if (!m_RWFan) m_RWFan = Resource.Load("{F04A51B486CA8FC7}Prefabs/Vehicles/Mech/Mech_Parts/Hover/RW_KestrelFan.et");
+				if (!m_RWFan && owner.GetPrefabData() && (owner.GetPrefabData().GetPrefabName().Contains("Med_Mech_Frame_Hover") || owner.GetPrefabData().GetPrefabName().Contains("Heavy_Judiciar_Gun_Hover") || owner.GetPrefabData().GetPrefabName().Contains("Assault_Gravemarch_Gun_Hover"))) m_RWFan = Resource.Load("{D71757988E57BFC7}Common/Models/MediumFleet/MF_Blade.et");
+                if (!m_RWFan) m_RWFan = Resource.Load("{F04A51B486CA8FC7}Prefabs/Vehicles/Mech/Mech_Parts/Hover/RW_KestrelFan.et");
 				if (!m_RWFan || !m_RWFan.IsValid()) return;
 				if (!m_RWPort) m_RWPort = RW_MountFan(owner, "HoverPad_L1", -1);
 				if (!m_RWStarboard) m_RWStarboard = RW_MountFan(owner, "HoverPad_R1", 1);

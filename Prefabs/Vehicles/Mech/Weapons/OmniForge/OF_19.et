@@ -1,0 +1,14 @@
+GenericEntity : "{BFAA07C7A7710FC3}Prefabs/Vehicles/Mech/Weapons/MW4/LARGE_PULSE_LASER.et" {
+ ID "C67F6365632BDE02"
+ components {
+  MeshObject "{E2026102800000A3}" {
+   Object "{51EAFB2361C672BA}Common/Models/OmniForge/OF_19.xob"
+  }
+  RW_PulseLaserWeapon "{E0B3EAA1FF77BABB}" {
+   m_MuzzlePoint PointInfo "{6A9623ADCC4F7057}" {
+    Offset 0 0 1.36905
+   }
+  }
+ }
+ scale 1
+}

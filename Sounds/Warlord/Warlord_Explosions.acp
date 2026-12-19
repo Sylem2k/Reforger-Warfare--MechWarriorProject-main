@@ -1,7 +1,7 @@
 AudioClass {
  sounds {
-  SoundClass "7181" {
-   id 7181
+  SoundClass "317449" {
+   id 317449
    name "SOUND_WARLORD_IMPACT_EXPLOSIVE"
    comment "Warlord original Siege Explosion"
    version 5
@@ -11,15 +11,15 @@ AudioClass {
     ConnectionsClass "con:64" {
      id 64
      links {
-      ConnectionClass "3094:65" {
-       id 3094
+      ConnectionClass "319506:65" {
+       id 319506
        port 65
       }
      }
     }
    }
    outState 8203
-   outStatePort 79883
+   outStatePort 79879
   }
  }
  mixers {
@@ -32,11 +32,11 @@ AudioClass {
    ctl 0 -24
    res "{B764D803219C775E}Sounds/FinalMix.afm"
    ins {
-    ConnectionsClass "con:79883" {
-     id 79883
+    ConnectionsClass "con:79879" {
+     id 79879
      links {
-      ConnectionClass "7181:65" {
-       id 7181
+      ConnectionClass "317449:65" {
+       id 317449
        port 65
       }
      }
@@ -51,8 +51,8 @@ AudioClass {
   }
  }
  shaders {
-  ShaderClass "3094" {
-   id 3094
+  ShaderClass "319506" {
+   id 319506
    name "Shader Siege Explosion"
    version 5
    tl 241.818 750.182
@@ -60,8 +60,8 @@ AudioClass {
     ConnectionsClass "con:0" {
      id 0
      links {
-      ConnectionClass "5152:65" {
-       id 5152
+      ConnectionClass "323612:65" {
+       id 323612
        port 65
       }
      }
@@ -69,8 +69,8 @@ AudioClass {
     ConnectionsClass "con:1" {
      id 1
      links {
-      ConnectionClass "4119:65" {
-       id 4119
+      ConnectionClass "320531:65" {
+       id 320531
        port 65
       }
      }
@@ -78,8 +78,8 @@ AudioClass {
     ConnectionsClass "con:2" {
      id 2
      links {
-      ConnectionClass "6169:65" {
-       id 6169
+      ConnectionClass "321557:65" {
+       id 321557
        port 65
       }
      }
@@ -87,8 +87,8 @@ AudioClass {
     ConnectionsClass "con:64" {
      id 64
      links {
-      ConnectionClass "2056:65" {
-       id 2056
+      ConnectionClass "322564:65" {
+       id 322564
        port 65
       }
      }
@@ -100,8 +100,8 @@ AudioClass {
   }
  }
  amplitudes {
-  AmplitudeClass "4119" {
-   id 4119
+  AmplitudeClass "320531" {
+   id 320531
    name "Amplitude Siege Explosion"
    version 5
    tl 250 569
@@ -131,8 +131,8 @@ AudioClass {
   }
  }
  frequency {
-  FrequencyClass "6169" {
-   id 6169
+  FrequencyClass "321557" {
+   id 321557
    name "Frequency Siege Explosion"
    version 5
    tl 242.727 655.636
@@ -140,8 +140,8 @@ AudioClass {
   }
  }
  banks_local {
-  BankLocalClass "2056" {
-   id 2056
+  BankLocalClass "322564" {
+   id 322564
    name "Siege Explosion"
    version 7
    tl 0 768
@@ -149,14 +149,14 @@ AudioClass {
    "Pitch variance" 0
    Samples {
     AudioBankSampleClass Sample {
-     Filename "{A6111111000AA013}Sounds/Warlord/Warlord_SiegeImpact.wav"
+     Filename "{61DD7C7E10E80B13}Sounds/Warlord/Warlord_SiegeImpact1.wav"
     }
    }
   }
  }
  spatialities {
-  SpatialityClass "5152" {
-   id 5152
+  SpatialityClass "323612" {
+   id 323612
    name "Spatiality Siege Explosion"
    version 5
    tl 246 494.091

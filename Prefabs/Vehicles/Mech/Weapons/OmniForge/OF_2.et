@@ -1,0 +1,14 @@
+GenericEntity : "{CBBAB4D632239450}Prefabs/Vehicles/Mech/Weapons/Autocannon/Mech_Autocannon.et" {
+ ID "F2CF6EFD5C409697"
+ components {
+  MeshObject "{65343E93B3B73516}" {
+   Object "{88FFE1680A30D880}Common/Models/OmniForge/OF_2.xob"
+  }
+  BFA_MechAutocannonModuleComponent "{0F7D60594254EA2D}" {
+   m_MuzzlePoint PointInfo "{6A9623AF4312783D}" {
+    Offset 0 0 2.22563
+   }
+  }
+ }
+ scale 1
+}

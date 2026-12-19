@@ -1,0 +1,14 @@
+GenericEntity : "{BFAA0B54A7711AB2}Prefabs/Vehicles/Mech/Weapons/MW4/ULTRA_AC10.et" {
+ ID "F998FAB87BB69B8B"
+ components {
+  MeshObject "{65343E93B3B73516}" {
+   Object "{DB9BD4414764CA0E}Common/Models/OmniForge/OF_106.xob"
+  }
+  RW_UltraAutocannon "{0F7D60594254EA2D}" {
+   m_MuzzlePoint PointInfo "{6A9623AF4312783D}" {
+    Offset 0 0 2.45121
+   }
+  }
+ }
+ scale 1
+}

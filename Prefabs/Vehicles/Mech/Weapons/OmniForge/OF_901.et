@@ -1,0 +1,14 @@
+GenericEntity : "{87B60EE0FD2C4EAF}Prefabs/Vehicles/Mech/Mech_Parts/Shoulders/Small_Cannon_R_Shoulder.et" {
+ ID "245DD78A06821897"
+ components {
+  MeshObject "{6ABC24E825FB1E55}" {
+   Object "{4EFAFEF32F5C610C}Common/Models/OmniForge/OF_901.xob"
+  }
+  RW_GaussWeapon "{6ABC24E83B96A22A}" {
+   m_MuzzlePoint PointInfo "{380267A2EFE6F732}" {
+    Offset 0 0 1.88
+   }
+  }
+ }
+ scale 1
+}

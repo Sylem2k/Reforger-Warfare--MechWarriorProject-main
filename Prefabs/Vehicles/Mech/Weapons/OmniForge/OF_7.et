@@ -1,0 +1,28 @@
+GenericEntity : "{841BA03BCCA31C8B}Prefabs/Vehicles/Mech/Mech_Parts/4_Missile_Pods.et" {
+ ID "5CCBE4F038F3568B"
+ components {
+  MeshObject "{6A9858959DB5C3B2}" {
+   Object "{364EFA0CB57C97A6}Common/Models/OmniForge/OF_7.xob"
+  }
+  CGS_Titan_Missile "{6AA82E23B5B9C3EC}" {
+   m_MuzzlePoint PointInfo "{6AA82E22782B01B9}" {
+    Offset 0 0 1.13
+   }
+   m_aBarrelPoints {
+    PointInfo "{6AA82E224A229003}" {
+     Offset -0.157500 -0.157500 1.13
+    }
+    PointInfo "{6AA82E2249A038B2}" {
+     Offset 0.157500 -0.157500 1.13
+    }
+    PointInfo "{6AA82E2248DB054B}" {
+     Offset -0.157500 0.157500 1.13
+    }
+    PointInfo "{6AA82E22551AD8AA}" {
+     Offset 0.157500 0.157500 1.13
+    }
+   }
+  }
+ }
+ scale 1
+}

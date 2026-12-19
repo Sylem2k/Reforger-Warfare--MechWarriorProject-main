@@ -33,7 +33,7 @@ GenericEntity {
    m_fHeatPerShot 8
    m_eDamageKind ENERGY
    m_MuzzlePoint PointInfo "{6A9623ADCC4F7057}" {
-    Offset 0 0.8554 0.906
+    Offset 0 0 1.31436
    }
    m_bAutoMuzzleFromBounds 0
    m_vMuzzleLocalOffset 0 0 0
@@ -48,7 +48,7 @@ GenericEntity {
   // Display mesh for the dynamically fitted weapon. Hitscan beam FX is
   // still created per client by the replicated mech-root shot RPC.
   MeshObject "{E2026102800000A2}" {
-   Object "{6D9E6C15CFDF9CAA}Common/Models/sen_Las_Cannon.xob"
+   Object "{9B097820C6182848}Common/Models/OmniForge/OF_14.xob"
   }
   Hierarchy "{6A8C29F2D0FE8424}" {
   }

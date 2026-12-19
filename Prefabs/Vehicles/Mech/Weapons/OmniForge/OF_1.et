@@ -1,0 +1,14 @@
+GenericEntity : "{7B0F048CEF6B4439}Prefabs/Vehicles/Mech/Mech_Parts/Las_Cannon_Arm.et" {
+ ID "0CE2B0C609328E0D"
+ components {
+  MeshObject "{6A8C29F2D0FE85D8}" {
+   Object "{4BE4EEE616F8342D}Common/Models/OmniForge/OF_1.xob"
+  }
+  BFA_MechLasCannonModuleComponent "{E0B3EAA1FF77BABB}" {
+   m_MuzzlePoint PointInfo "{6A9623ADCC4F7057}" {
+    Offset 0 0 1.23231
+   }
+  }
+ }
+ scale 1
+}

@@ -771,6 +771,7 @@ class RW_MechLabMenu : ChimeraMenuBase
 		}
 		if (nearest >= 0)
 			m_iPadFocusRow = nearest;
+		RefreshPadFocus();
 	}
 
 	protected void PadUp() { MovePadFocus(0, -1); }
@@ -782,8 +783,13 @@ class RW_MechLabMenu : ChimeraMenuBase
 	{
 		if (!m_bBuilt)
 			return;
-		m_bPadModeActive = true;
-		EnsurePadFocus();
+		if (!m_bPadModeActive || !PadRowValid(m_iPadFocusRow))
+		{
+			m_bPadModeActive = true;
+			EnsurePadFocus();
+			RefreshPadFocus();
+			return;
+		}
 		if (!PadRowValid(m_iPadFocusRow))
 			return;
 
@@ -845,6 +851,8 @@ class RW_MechLabMenu : ChimeraMenuBase
 	{
 		if (m_aPadFocusBorder.Count() != 4)
 			return;
+		if (m_bPadModeActive && m_bBuilt)
+			EnsurePadFocus();
 		bool visible = m_bPadModeActive && PadRowValid(m_iPadFocusRow);
 		for (int n = 0; n < 4; n++)
 			m_aPadFocusBorder[n].SetVisible(visible);
@@ -856,13 +864,13 @@ class RW_MechLabMenu : ChimeraMenuBase
 		float w = row.m_fW + 4;
 		float h = row.m_fH + 4;
 		PlaceS(m_aPadFocusBorder[0], x, y);
-		SizeS(m_aPadFocusBorder[0], w, 2);
+		SizeS(m_aPadFocusBorder[0], w, 4);
 		PlaceS(m_aPadFocusBorder[1], x, y + h - 2);
-		SizeS(m_aPadFocusBorder[1], w, 2);
+		SizeS(m_aPadFocusBorder[1], w, 4);
 		PlaceS(m_aPadFocusBorder[2], x, y);
-		SizeS(m_aPadFocusBorder[2], 2, h);
+		SizeS(m_aPadFocusBorder[2], 4, h);
 		PlaceS(m_aPadFocusBorder[3], x + w - 2, y);
-		SizeS(m_aPadFocusBorder[3], 2, h);
+		SizeS(m_aPadFocusBorder[3], 4, h);
 	}
 
 
@@ -1123,8 +1131,11 @@ class RW_MechLabMenu : ChimeraMenuBase
 		Rect(EDGE, 12, 5, 31, m_cWarm, 2);
 		Text(EDGE + 18, 12, 250, 35, 23, m_cText, "CGS / MECH SYSTEMS");
 		Text(EDGE + 300, 17, 390, 27, 16, m_cAccent, section);
-		Text(EDGE + 24, 61, sw - EDGE * 2, 18, 12, m_cAccent,
-			"CONTROLLER: D-PAD navigate  /  A select  /  B back  /  CLEAR: select Empty");
+		Rect(0, 59, sw, 27, m_cHeader);
+		string controls = "D-PAD   Move     /     A   Select     /     B   Back";
+		if (m_pMech && !m_bGroupsOpen)
+			controls += "     /     EMPTY   Clear weapon";
+		Text(EDGE + 18, 60, sw - EDGE * 2, 23, 15, m_cText, controls);
 		m_wTopState = Text(sw - 305, 18, 270, 25, 16, m_cGood, "BAY SYSTEMS  //  ONLINE");
 	}
 
@@ -1304,7 +1315,7 @@ class RW_MechLabMenu : ChimeraMenuBase
 		}
 		else
 		{
-			partsHeader.SetText("PARTS   click = fit | drag onto a hardpoint");
+			partsHeader.SetText("PARTS   Select to fit");
 		}
 
 		foreach (int partId : parts)
@@ -1329,7 +1340,7 @@ class RW_MechLabMenu : ChimeraMenuBase
 		float rx = sw - EDGE - panelW;
 		HangarPanel(rx, top, panelW, bottom - top);
 		Text(rx + 18, top + 12, panelW - 36, 20, 14, m_cAccent, "03  //  WEAPON HARDPOINTS");
-		Text(rx + 18, top + 50, panelW - 36, 19, 12, m_cDim, "CLICK SELECT  /  RIGHT CLICK CLEAR");
+		Text(rx + 18, top + 50, panelW - 36, 19, 12, m_cDim, "SELECT SLOT  /  EMPTY TO CLEAR");
 
 		m_iHardpointsPerPage = Math.Max((int)((bottom - 150 - (top + 110)) / 64), 1);
 		int totalHardpoints = m_Hardpoints.GetHardpointCount();
@@ -1640,7 +1651,7 @@ class RW_MechLabMenu : ChimeraMenuBase
 			else
 			{
 				m_wSelectedTitle.SetText("SELECT A HARDPOINT");
-				m_wSelectedPart.SetText("Click a slot, then choose a weapon");
+				m_wSelectedPart.SetText("Select a slot, then a weapon");
 			}
 		}
 
@@ -2096,7 +2107,7 @@ class RW_MechLabMenu : ChimeraMenuBase
 		HangarPanel(panelX, top, panelW, bottom - top);
 
 		Text(panelX + 22, top + 12, panelW - 44, 32, 23, m_cText, m_Frame.GetFrameName());
-		Text(panelX + 22, top + 49, panelW - 44, 18, 14, m_cDim, "Assign a weapon to multiple groups. Press number keys 1-6 while piloting to select a group.");
+		Text(panelX + 22, top + 49, panelW - 44, 18, 14, m_cDim, "Select a numbered cell to add or remove a weapon. Each weapon can belong to several groups.");
 
 		float matrixX = panelX + 20;
 		float matrixW = panelW - 40;
@@ -2184,7 +2195,7 @@ class RW_MechLabMenu : ChimeraMenuBase
 			float helpW = panelX + panelW - helpX - 20;
 			Text(helpX, groupY + 4, helpW, 28, 19, m_cAccent, "WEAPON GROUPS");
 			Text(helpX, groupY + 46, helpW, 24, 16, m_cText, "1  //  SELECT");
-			Text(helpX, groupY + 70, helpW, 22, 13, m_cDim, "Click any numbered box");
+			Text(helpX, groupY + 70, helpW, 22, 13, m_cDim, "Select a numbered cell");
 			Text(helpX, groupY + 89, helpW, 22, 13, m_cDim, "to include that weapon.");
 			Text(helpX, groupY + 109, helpW, 22, 13, m_cDim, "One weapon may be in");
 			Text(helpX, groupY + 128, helpW, 22, 13, m_cDim, "multiple groups.");
@@ -2192,8 +2203,8 @@ class RW_MechLabMenu : ChimeraMenuBase
 			Text(helpX, groupY + 193, helpW, 22, 13, m_cDim, "Chain: weapons alternate.");
 			Text(helpX, groupY + 212, helpW, 22, 13, m_cDim, "Off: fire together.");
 			Text(helpX, groupY + 253, helpW, 24, 16, m_cText, "3  //  CONTROLS");
-			Text(helpX, groupY + 277, helpW, 22, 13, m_cDim, "1-6: choose weapon group");
-			Text(helpX, groupY + 296, helpW, 22, 13, m_cDim, "B: cycle weapon groups");
+			Text(helpX, groupY + 277, helpW, 22, 13, m_cDim, "D-pad   Move between cells");
+			Text(helpX, groupY + 296, helpW, 22, 13, m_cDim, "A   Toggle     B   Loadout");
 		}
 		float footerY = sh - EDGE - 57;
 		AddButton(BTN_GROUP_BACK, "< BACK TO LOADOUT", panelX + 16, footerY, 200);
@@ -2483,7 +2494,7 @@ class RW_MechLabMenu : ChimeraMenuBase
 		{
 			RW_BayFrameEntry selected = m_OrderBay.GetFrameEntry(m_iOrderPage);
 			if (selected)
-				slotsHeight = 76 + savedRowH * RW_SavedBuild.CountFor(m_aBuilds, RW_SavedBuild.GuidOf(selected.m_sPrefab));
+				slotsHeight = 76 + Math.Max(34, savedRowH * RW_SavedBuild.CountFor(m_aBuilds, RW_SavedBuild.GuidOf(selected.m_sPrefab)));
 		}
 		float h = 200 + slotsHeight + 92;
 		float x = sw * 0.5 - w * 0.5;
@@ -2524,7 +2535,7 @@ class RW_MechLabMenu : ChimeraMenuBase
 				RW_LabRow row = AddRow(ROW_ORDER, m_iOrderPage * 100, x + 20, ry, w - 40, 67);
 				row.m_wTitle = Text(x + 38, ry + 8, w - 220, 28, 23, m_cText, title);
 				row.m_wSub = Text(x + 38, ry + 40, w - 90, 18, 14, m_cDim, line);
-				row.m_wRight = Text(x + w - 162, ry + 21, 135, 24, 18, m_cWarm, "BUILD FRAME >");
+				row.m_wRight = Text(x + w - 187, ry + 21, 150, 24, 18, m_cWarm, "BUILD FRAME >");
 				ry += 76;
 
 				string frameGuid = RW_SavedBuild.GuidOf(entry.m_sPrefab);

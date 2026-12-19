@@ -1,0 +1,14 @@
+GenericEntity : "{CB5C94C5AA239DE3}Prefabs/Vehicles/Mech/Mech_Parts/Rocket_Launcher_Arm.et" {
+ ID "72E0A32BE5050689"
+ components {
+  MeshObject "{878EE5024BCFCDE3}" {
+   Object "{F44779AEDF3B909E}Common/Models/OmniForge/OF_3.xob"
+  }
+  BFA_MechRocketLauncherModuleComponent "{878EE5024BCFCDE2}" {
+   m_MuzzlePoint PointInfo "{6A9623ACCAA49C4B}" {
+    Offset 0 0 1.13
+   }
+  }
+ }
+ scale 1
+}

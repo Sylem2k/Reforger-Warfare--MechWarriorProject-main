@@ -1,0 +1,61 @@
+Vehicle : "{8502A8F9143803B8}Prefabs/Vehicles/Mech/Frames/Medium/Med_Mech_Frame_Tracked.et" {
+ ID "BF045A3351EA3E3F"
+ components {
+  CGS_MechBrainComponent "{6AB626E9E54A167C}" {
+   m_bEnabled 1
+   m_bDrive 1
+   m_bGunners 1
+   m_eMode PATROL
+   m_sFaction "USSR"
+   m_bCompanionEnabled 0
+   m_eFireMode FIRE_AT_WILL
+   m_bFollowGroupMode 0
+   m_fPatrolRadius 70
+   m_fPatrolPause 4
+   m_fHuntRadius 570
+   m_fLeash 745
+  }
+  BFA_MechAICrewComponent "{6AB626E9E54A14C8}" {
+   m_bFireAllGroups 1
+  }
+  BFA_MechHardpointComponent "{6AB626E9E54A1723}" {
+   m_aHardpoints {
+    BFA_MechHardpointDefinition "{6AB626E9E54A1721}" {
+     m_iDefaultModuleId 107
+    }
+    BFA_MechHardpointDefinition "{6AB626E9E54A178A}" {
+     m_iDefaultModuleId 0
+    }
+    BFA_MechHardpointDefinition "{6AB626E9E54A178F}" {
+     m_iDefaultModuleId 13
+    }
+    BFA_MechHardpointDefinition "{6AB626E9E54A1790}" {
+     m_iDefaultModuleId 113
+    }
+    BFA_MechHardpointDefinition "{6AB626E9E54A1795}" {
+     m_iDefaultModuleId 111
+    }
+    BFA_MechHardpointDefinition "{6AB626E9E54A1799}" {
+     m_iDefaultModuleId 0
+    }
+   }
+  }
+  RW_MechFrameComponent "{6AB626E9E54A165D}" {
+   m_sFrameName "Warden - Bulwark"
+  }
+  SCR_EditableVehicleComponent "{2FA04894DBC0779C}" {
+   m_UIInfo SCR_EditableVehicleUIInfo "{6AB626E9E54A16F5}" {
+    Name "OPFOR Warden - Bulwark"
+    Description "Medium Tracked / PATROL / LBX AC10, Medium Laser, SRM6, SRM2"
+    IconSetName "USSR"
+    m_sFaction "USSR"
+    m_aAutoLabels {
+     FACTION_USSR SIZE_M
+    }
+   }
+  }
+  SCR_VehicleFactionAffiliationComponent "{6AB626E9E54A16D8}" {
+   "faction affiliation" "USSR"
+  }
+ }
+}

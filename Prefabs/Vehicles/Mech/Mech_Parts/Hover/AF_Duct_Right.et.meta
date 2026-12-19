@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{D7EBB4E59120483E}Prefabs/Vehicles/Mech/Mech_Parts/Hover/AF_Duct_Right.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

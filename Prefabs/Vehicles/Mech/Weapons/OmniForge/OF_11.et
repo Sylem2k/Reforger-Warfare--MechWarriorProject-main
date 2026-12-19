@@ -1,0 +1,25 @@
+GenericEntity : "{BCE4CF5D456B8114}Prefabs/Vehicles/Mech/Weapons/LRM/LRM20.et" {
+ ID "4F9A252C30708613"
+ components {
+  MeshObject "{713AFE4EA7780CE9}" {
+   Object "{D3E46BFA2A850D51}Common/Models/OmniForge/OF_11.xob"
+  }
+  RW_LRMWeapon "{41B6F113635830B8}" {
+   m_MuzzlePoint PointInfo "{9923DCC611D647B3}" {
+    Offset 0 0 1.13
+   }
+   m_aTubeGrids {
+    CGS_TubeGrid "{A3BC11DE3335FFCE}" {
+     m_FirstTube PointInfo "{6C1ED2B2F07304A6}" {
+      Offset -0.284000 0.213000 1.13
+     }
+     m_iColumns 5
+     m_iRows 4
+     m_fColumnSpacing 0.142
+     m_fRowSpacing 0.142
+    }
+   }
+  }
+ }
+ scale 1
+}

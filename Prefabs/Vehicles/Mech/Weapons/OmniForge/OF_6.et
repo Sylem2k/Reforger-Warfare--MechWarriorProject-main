@@ -1,0 +1,18 @@
+GenericEntity : "{250CB28327A7B233}Prefabs/Vehicles/Mech/Mech_Parts/New_Cannon_Right.et" {
+ ID "F495F39AA09D1AE5"
+ components {
+  MeshObject "{6AA8094B3C994A1B}" {
+   Object "{3C79885A9DC7210F}Common/Models/OmniForge/OF_6.xob"
+  }
+  CGS_Titan_Cannon "{6AA8094B3C994A15}" {
+   m_FX BFA_MechWeaponFX "{EC6C0F221E97A51A}" {
+    m_sSoundProject "{C6C54B57B6D9D106}Sounds/Warlord/Warlord_Cannons.acp"
+    m_sFireSoundEvent "SOUND_SHOT"
+   }
+   m_MuzzlePoint PointInfo "{B7E161BE66D392D1}" {
+    Offset 0 0 2.22563
+   }
+  }
+ }
+ scale 1
+}

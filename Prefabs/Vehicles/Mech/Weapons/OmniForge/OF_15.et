@@ -1,0 +1,14 @@
+GenericEntity : "{BFAA0633A7710AE7}Prefabs/Vehicles/Mech/Weapons/MW4/ER_MEDIUM_LASER.et" {
+ ID "46199CFF7EA4B356"
+ components {
+  MeshObject "{E2026102800000A1}" {
+   Object "{34C4397265D6C3B6}Common/Models/OmniForge/OF_15.xob"
+  }
+  RW_LaserWeapon "{E0B3EAA1FF77BABB}" {
+   m_MuzzlePoint PointInfo "{6A9623ADCC4F7057}" {
+    Offset 0 0 1.70327
+   }
+  }
+ }
+ scale 1
+}

@@ -1,0 +1,49 @@
+Vehicle : "{33D70479FF3498E0}Prefabs/Vehicles/Mech/Frames/Medium/SampleMech.et" {
+ ID "497677FCAF6DA5A6"
+ components {
+  CGS_MechBrainComponent "{CA26B00000010001}" {
+   m_bEnabled 1
+   m_bDrive 1
+   m_bGunners 1
+   m_eMode PATROL
+   m_sFaction "USSR"
+   m_bCompanionEnabled 0
+   m_eFireMode FIRE_AT_WILL
+   m_bFollowGroupMode 0
+   m_fPatrolRadius 70
+   m_fPatrolPause 4
+   m_fHuntRadius 480
+   m_fLeash 630
+  }
+  BFA_MechAICrewComponent "{50378C6DCDF12B22}" {
+   m_bFireAllGroups 1
+  }
+  BFA_MechHardpointComponent "{ACC24D7C0E269365}" {
+   m_aHardpoints {
+    BFA_MechHardpointDefinition "{99DE1FB9A849AA7C}" {
+     m_iDefaultModuleId 11
+    }
+    BFA_MechHardpointDefinition "{FF29E400B3D6170A}" {
+     m_iDefaultModuleId 111
+    }
+   }
+  }
+  RW_MechFrameComponent "{9B1C4D875E39A77B}" {
+   m_sFrameName "Cricket - Scout"
+  }
+  SCR_EditableVehicleComponent "{A16F4D7CA9D028CC}" {
+   m_UIInfo SCR_EditableVehicleUIInfo "{3FABE2286FDD47D5}" {
+    Name "OPFOR Cricket - Scout"
+    Description "Light Walker / PATROL / Small Pulse Laser, SRM2"
+    IconSetName "USSR"
+    m_sFaction "USSR"
+    m_aAutoLabels {
+     FACTION_USSR SIZE_M
+    }
+   }
+  }
+  SCR_VehicleFactionAffiliationComponent "{6700E888EDBC7E63}" {
+   "faction affiliation" "USSR"
+  }
+ }
+}

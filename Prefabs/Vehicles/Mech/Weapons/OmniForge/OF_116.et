@@ -1,0 +1,25 @@
+GenericEntity : "{BFAA0F46A77126D8}Prefabs/Vehicles/Mech/Weapons/MW4/STREAK_SRM6.et" {
+ ID "B2902833358E5807"
+ components {
+  MeshObject "{65343E93B3B73516}" {
+   Object "{0546B8B665FB24A9}Common/Models/OmniForge/OF_116.xob"
+  }
+  RW_StreakSRMWeapon "{DC42798FEC45AC75}" {
+   m_MuzzlePoint PointInfo "{451DDF98D7EB63DF}" {
+    Offset 0 0 0.909
+   }
+   m_aTubeGrids {
+    CGS_TubeGrid "{FC79D51C21EB17DE}" {
+     m_FirstTube PointInfo "{06B0CAB245395573}" {
+      Offset -0.295832 0.000000 0.909
+     }
+     m_iColumns 6
+     m_iRows 1
+     m_fColumnSpacing 0.118333
+     m_fRowSpacing 0.118333
+    }
+   }
+  }
+ }
+ scale 1
+}

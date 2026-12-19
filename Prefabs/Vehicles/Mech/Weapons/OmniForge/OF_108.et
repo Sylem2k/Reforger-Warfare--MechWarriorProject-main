@@ -1,0 +1,14 @@
+GenericEntity : "{BFAA0C1EA7711D20}Prefabs/Vehicles/Mech/Weapons/MW4/GAUSS_RIFLE.et" {
+ ID "AC355B47FB6FF508"
+ components {
+  MeshObject "{65343E93B3B73516}" {
+   Object "{FF1AA66EEF42D007}Common/Models/OmniForge/OF_108.xob"
+  }
+  RW_GaussWeapon "{0F7D60594254EA2D}" {
+   m_MuzzlePoint PointInfo "{6A9623AF4312783D}" {
+    Offset 0 0 2.2024
+   }
+  }
+ }
+ scale 1
+}

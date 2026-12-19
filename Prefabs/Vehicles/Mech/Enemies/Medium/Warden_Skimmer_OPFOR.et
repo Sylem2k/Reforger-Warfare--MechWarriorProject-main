@@ -1,0 +1,61 @@
+Vehicle : "{4220812838528A42}Prefabs/Vehicles/Mech/Frames/Medium/Med_Mech_Frame_Hover.et" {
+ ID "00914B95209251EE"
+ components {
+  CGS_MechBrainComponent "{6AB64C95533BD3D7}" {
+   m_bEnabled 1
+   m_bDrive 1
+   m_bGunners 1
+   m_eMode HUNT
+   m_sFaction "USSR"
+   m_bCompanionEnabled 0
+   m_eFireMode FIRE_AT_WILL
+   m_bFollowGroupMode 0
+   m_fPatrolRadius 95
+   m_fPatrolPause 4
+   m_fHuntRadius 570
+   m_fLeash 745
+  }
+  BFA_MechAICrewComponent "{6AB64C95533BD24B}" {
+   m_bFireAllGroups 1
+  }
+  BFA_MechHardpointComponent "{6AB64C95533BD259}" {
+   m_aHardpoints {
+    BFA_MechHardpointDefinition "{6AB64C95533BD25A}" {
+     m_iDefaultModuleId 15
+    }
+    BFA_MechHardpointDefinition "{6AB64C95533BD26F}" {
+     m_iDefaultModuleId 0
+    }
+    BFA_MechHardpointDefinition "{6AB64C95533BD269}" {
+     m_iDefaultModuleId 15
+    }
+    BFA_MechHardpointDefinition "{6AB64C95533BD26B}" {
+     m_iDefaultModuleId 112
+    }
+    BFA_MechHardpointDefinition "{6AB64C95533BD275}" {
+     m_iDefaultModuleId 112
+    }
+    BFA_MechHardpointDefinition "{6AB64C95533BD277}" {
+     m_iDefaultModuleId 111
+    }
+   }
+  }
+  RW_MechFrameComponent "{6AB64C95533BD3ED}" {
+   m_sFrameName "Warden - Skimmer"
+  }
+  SCR_EditableVehicleComponent "{2FA04894DBC0779C}" {
+   m_UIInfo SCR_EditableVehicleUIInfo "{6AB64C95533BD3BC}" {
+    Name "OPFOR Warden - Skimmer"
+    Description "Medium Hover / HUNT / ER Medium Laser, ER Medium Laser, SRM4, SRM4, SRM2"
+    IconSetName "USSR"
+    m_sFaction "USSR"
+    m_aAutoLabels {
+     FACTION_USSR SIZE_M
+    }
+   }
+  }
+  SCR_VehicleFactionAffiliationComponent "{6AB64C95533BD350}" {
+   "faction affiliation" "USSR"
+  }
+ }
+}

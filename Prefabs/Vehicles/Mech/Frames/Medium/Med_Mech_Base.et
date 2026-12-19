@@ -62,12 +62,10 @@ Vehicle {
     BFA_MechHardpointDefinition "{6AA82E28A05CF97D}" {
      m_sName "ARM"
      m_iClass 1
-     m_sAimMountId "SENTINEL_LAS"
-     m_bBindExistingAimMount 1
+     m_bBindExistingAimMount 0
      m_iDefaultModuleId 9
      m_Point PointInfo "{6AA82E28A05CF9A8}" {
-      Offset -1.4989 0.7953 -0.4025
-      Angles 0 0 0
+      Offset -1.77 0.88 1.132
      }
      m_bRightSide 0
      m_sControlStation "DRIVER"
@@ -78,7 +76,7 @@ Vehicle {
      m_iClass 2
      m_iDefaultModuleId 0
      m_Point PointInfo "{6AA82E28A05CF9AF}" {
-      Offset 0.6482 1.1336 0
+      Offset 1.54 2.32 0.19
      }
      m_sControlStation "DRIVER"
      m_iWeaponGroup 2
@@ -86,10 +84,9 @@ Vehicle {
     BFA_MechHardpointDefinition "{6AA82E28A05CF9AD}" {
      m_sName "RIGHT_ARM"
      m_iClass 1
-     m_sAimMountId "RIGHT_ARM_MOUNT"
      m_iDefaultModuleId 102
      m_Point PointInfo "{6AA82E28A05CF9B2}" {
-      Offset 1.5118 0.8039 -0.4025
+      Offset 1.77 0.88 1.132
      }
      m_bRightSide 1
      m_sControlStation "DRIVER"
@@ -100,8 +97,7 @@ Vehicle {
      m_iClass 3
      m_iDefaultModuleId 112
      m_Point PointInfo "{0881033FC144BBC0}" {
-      Offset 0.0037 0.6805 -1.4367
-      Angles 0 180 0
+      Offset 0 3.01 -0.79
      }
      m_sControlStation "DRIVER"
      m_iWeaponGroup 3
@@ -113,7 +109,7 @@ Vehicle {
      m_sLabel "Small Gauss Cannon (L)"
      m_iClass 0
      m_sWeaponModuleId "SMALL_SHOULDER_GAUSS"
-     m_sPrefab "{3FB64C0A6FE137DA}Prefabs/Vehicles/Mech/Mech_Parts/Shoulders/Small_Cannon_L_Shoulder.et"
+     m_sPrefab "{3DF69CF03FB78633}Prefabs/Vehicles/Mech/Weapons/OmniForge/OF_900.et"
      m_fWeightTons 0.5
      m_fSwapTime 3
     }
@@ -122,7 +118,7 @@ Vehicle {
      m_sLabel "Small Gauss Cannon (R)"
      m_iClass 0
      m_sWeaponModuleId "SMALL_SHOULDER_GAUSS"
-     m_sPrefab "{87B60EE0FD2C4EAF}Prefabs/Vehicles/Mech/Mech_Parts/Shoulders/Small_Cannon_R_Shoulder.et"
+     m_sPrefab "{245DD78A06821897}Prefabs/Vehicles/Mech/Weapons/OmniForge/OF_901.et"
      m_fWeightTons 0.5
      m_fSwapTime 3
     }
@@ -131,7 +127,7 @@ Vehicle {
      m_sLabel "Las Cannon"
      m_iClass 0
      m_sWeaponModuleId "LAS_CANNON"
-     m_sPrefab "{7B0F048CEF6B4439}Prefabs/Vehicles/Mech/Mech_Parts/Las_Cannon_Arm.et"
+     m_sPrefab "{0CE2B0C609328E0D}Prefabs/Vehicles/Mech/Weapons/OmniForge/OF_1.et"
      m_fWeightTons 0
      m_fSwapTime 3
     }
@@ -140,7 +136,7 @@ Vehicle {
      m_sLabel "Autocannon"
      m_iClass 0
      m_sWeaponModuleId "AUTOCANNON"
-     m_sPrefab "{CBBAB4D632239450}Prefabs/Vehicles/Mech/Weapons/Autocannon/Mech_Autocannon.et"
+     m_sPrefab "{F2CF6EFD5C409697}Prefabs/Vehicles/Mech/Weapons/OmniForge/OF_2.et"
      m_fWeightTons 0
      m_fSwapTime 3
     }
@@ -149,7 +145,7 @@ Vehicle {
      m_sLabel "Rocket Launcher"
      m_iClass 0
      m_sWeaponModuleId "ROCKET_LAUNCHER"
-     m_sPrefab "{CB5C94C5AA239DE3}Prefabs/Vehicles/Mech/Mech_Parts/Rocket_Launcher_Arm.et"
+     m_sPrefab "{72E0A32BE5050689}Prefabs/Vehicles/Mech/Weapons/OmniForge/OF_3.et"
      m_fWeightTons 0
      m_fSwapTime 3
     }
@@ -158,7 +154,7 @@ Vehicle {
      m_sLabel "Laser Missiles"
      m_iClass 0
      m_sWeaponModuleId "LASER_MISSILE"
-     m_sPrefab "{9B26F6D6DB5836BB}Prefabs/Vehicles/Mech/Mech_Parts/Laser_Missile_Arm.et"
+     m_sPrefab "{72E5CC49D7EFE66C}Prefabs/Vehicles/Mech/Weapons/OmniForge/OF_4.et"
      m_fWeightTons 0
      m_fSwapTime 3
     }
@@ -167,7 +163,7 @@ Vehicle {
      m_sLabel "Target Designator"
      m_iClass 0
      m_sWeaponModuleId "TARGET_DESIGNATOR"
-     m_sPrefab "{30C768727C5E0C67}Prefabs/Vehicles/Mech/Mech_Parts/Target_Designator.et"
+     m_sPrefab "{9E5A94A8DE29FE0C}Prefabs/Vehicles/Mech/Weapons/OmniForge/OF_5.et"
      m_fWeightTons 0
      m_fSwapTime 2
     }
@@ -176,7 +172,7 @@ Vehicle {
      m_sLabel "Right Cannon"
      m_iClass 0
      m_sWeaponModuleId "RIGHT_CANNON"
-     m_sPrefab "{250CB28327A7B233}Prefabs/Vehicles/Mech/Mech_Parts/New_Cannon_Right.et"
+     m_sPrefab "{F495F39AA09D1AE5}Prefabs/Vehicles/Mech/Weapons/OmniForge/OF_6.et"
      m_fWeightTons 1
      m_fSwapTime 3
     }
@@ -185,7 +181,7 @@ Vehicle {
      m_sLabel "Missile Pods"
      m_iClass 0
      m_sWeaponModuleId "POD_MISSILE"
-     m_sPrefab "{841BA03BCCA31C8B}Prefabs/Vehicles/Mech/Mech_Parts/4_Missile_Pods.et"
+     m_sPrefab "{5CCBE4F038F3568B}Prefabs/Vehicles/Mech/Weapons/OmniForge/OF_7.et"
      m_fWeightTons 0
      m_fSwapTime 4
     }
@@ -194,7 +190,7 @@ Vehicle {
      m_sLabel "Small Laser"
      m_iClass 0
      m_sWeaponModuleId "SMALL_LASER"
-     m_sPrefab "{BFAA0504A7710742}Prefabs/Vehicles/Mech/Weapons/MW4/SMALL_LASER.et"
+     m_sPrefab "{B8FB3F8391078BD1}Prefabs/Vehicles/Mech/Weapons/OmniForge/OF_12.et"
      m_fWeightTons 0
      m_fSwapTime 3
     }
@@ -203,7 +199,7 @@ Vehicle {
      m_sLabel "Medium Laser"
      m_iClass 0
      m_sWeaponModuleId "MEDIUM_LASER"
-     m_sPrefab "{BFAA0569A7710879}Prefabs/Vehicles/Mech/Weapons/MW4/MEDIUM_LASER.et"
+     m_sPrefab "{795DD0F84E027BB4}Prefabs/Vehicles/Mech/Weapons/OmniForge/OF_13.et"
      m_fWeightTons 0
      m_fSwapTime 3
     }
@@ -212,7 +208,7 @@ Vehicle {
      m_sLabel "Large Laser"
      m_iClass 0
      m_sWeaponModuleId "LARGE_LASER"
-     m_sPrefab "{BFAA05CEA77109B0}Prefabs/Vehicles/Mech/Weapons/MW4/LARGE_LASER.et"
+     m_sPrefab "{CC4DA868744CE32F}Prefabs/Vehicles/Mech/Weapons/OmniForge/OF_14.et"
      m_fWeightTons 0
      m_fSwapTime 3
     }
@@ -221,7 +217,7 @@ Vehicle {
      m_sLabel "ER Medium Laser"
      m_iClass 0
      m_sWeaponModuleId "ER_MEDIUM_LASER"
-     m_sPrefab "{BFAA0633A7710AE7}Prefabs/Vehicles/Mech/Weapons/MW4/ER_MEDIUM_LASER.et"
+     m_sPrefab "{46199CFF7EA4B356}Prefabs/Vehicles/Mech/Weapons/OmniForge/OF_15.et"
      m_fWeightTons 0
      m_fSwapTime 3
     }
@@ -230,7 +226,7 @@ Vehicle {
      m_sLabel "ER Large Laser"
      m_iClass 0
      m_sWeaponModuleId "ER_LARGE_LASER"
-     m_sPrefab "{BFAA0698A7710C1E}Prefabs/Vehicles/Mech/Weapons/MW4/ER_LARGE_LASER.et"
+     m_sPrefab "{2316529BF413A27A}Prefabs/Vehicles/Mech/Weapons/OmniForge/OF_16.et"
      m_fWeightTons 0
      m_fSwapTime 3
     }
@@ -239,7 +235,7 @@ Vehicle {
      m_sLabel "Small Pulse Laser"
      m_iClass 0
      m_sWeaponModuleId "SMALL_PULSE_LASER"
-     m_sPrefab "{BFAA06FDA7710D55}Prefabs/Vehicles/Mech/Weapons/MW4/SMALL_PULSE_LASER.et"
+     m_sPrefab "{9D761AA6A55D4BE9}Prefabs/Vehicles/Mech/Weapons/OmniForge/OF_17.et"
      m_fWeightTons 0
      m_fSwapTime 3
     }
@@ -248,7 +244,7 @@ Vehicle {
      m_sLabel "Medium Pulse Laser"
      m_iClass 0
      m_sWeaponModuleId "MEDIUM_PULSE_LASER"
-     m_sPrefab "{BFAA0762A7710E8C}Prefabs/Vehicles/Mech/Weapons/MW4/MEDIUM_PULSE_LASER.et"
+     m_sPrefab "{0CD340D949E8544C}Prefabs/Vehicles/Mech/Weapons/OmniForge/OF_18.et"
      m_fWeightTons 0
      m_fSwapTime 3
     }
@@ -257,7 +253,7 @@ Vehicle {
      m_sLabel "Large Pulse Laser"
      m_iClass 0
      m_sWeaponModuleId "LARGE_PULSE_LASER"
-     m_sPrefab "{BFAA07C7A7710FC3}Prefabs/Vehicles/Mech/Weapons/MW4/LARGE_PULSE_LASER.et"
+     m_sPrefab "{C67F6365632BDE02}Prefabs/Vehicles/Mech/Weapons/OmniForge/OF_19.et"
      m_fWeightTons 0
      m_fSwapTime 3
     }
@@ -266,7 +262,7 @@ Vehicle {
      m_sLabel "MACHINE GUN"
      m_iClass 0
      m_sWeaponModuleId "MACHINE_GUN"
-     m_sPrefab "{BFAA08F6A7711368}Prefabs/Vehicles/Mech/Weapons/MW4/MACHINE_GUN.et"
+     m_sPrefab "{C216016DFB84DA3A}Prefabs/Vehicles/Mech/Weapons/OmniForge/OF_100.et"
      m_fWeightTons 0
      m_fSwapTime 3
     }
@@ -275,7 +271,7 @@ Vehicle {
      m_sLabel "AC2"
      m_iClass 0
      m_sWeaponModuleId "AC2"
-     m_sPrefab "{BFAA095BA771149F}Prefabs/Vehicles/Mech/Weapons/MW4/AC2.et"
+     m_sPrefab "{5DF150D31F763A8D}Prefabs/Vehicles/Mech/Weapons/OmniForge/OF_101.et"
      m_fWeightTons 0
      m_fSwapTime 3
     }
@@ -284,7 +280,7 @@ Vehicle {
      m_sLabel "AC5"
      m_iClass 0
      m_sWeaponModuleId "AC5"
-     m_sPrefab "{BFAA09C0A77115D6}Prefabs/Vehicles/Mech/Weapons/MW4/AC5.et"
+     m_sPrefab "{9ED2E90EDEF36DC0}Prefabs/Vehicles/Mech/Weapons/OmniForge/OF_102.et"
      m_fWeightTons 0
      m_fSwapTime 3
     }
@@ -293,7 +289,7 @@ Vehicle {
      m_sLabel "AC10"
      m_iClass 0
      m_sWeaponModuleId "AC10"
-     m_sPrefab "{BFAA0A25A771170D}Prefabs/Vehicles/Mech/Weapons/MW4/AC10.et"
+     m_sPrefab "{4A40CDCD628390CB}Prefabs/Vehicles/Mech/Weapons/OmniForge/OF_103.et"
      m_fWeightTons 0
      m_fSwapTime 3
     }
@@ -302,7 +298,7 @@ Vehicle {
      m_sLabel "AC20"
      m_iClass 0
      m_sWeaponModuleId "AC20"
-     m_sPrefab "{BFAA0A8AA7711844}Prefabs/Vehicles/Mech/Weapons/MW4/AC20.et"
+     m_sPrefab "{3303E0588B83E139}Prefabs/Vehicles/Mech/Weapons/OmniForge/OF_104.et"
      m_fWeightTons 0
      m_fSwapTime 3
     }
@@ -311,7 +307,7 @@ Vehicle {
      m_sLabel "ULTRA AC5"
      m_iClass 0
      m_sWeaponModuleId "ULTRA_AC5"
-     m_sPrefab "{BFAA0AEFA771197B}Prefabs/Vehicles/Mech/Weapons/MW4/ULTRA_AC5.et"
+     m_sPrefab "{B401129719EABBC7}Prefabs/Vehicles/Mech/Weapons/OmniForge/OF_105.et"
      m_fWeightTons 0
      m_fSwapTime 3
     }
@@ -320,7 +316,7 @@ Vehicle {
      m_sLabel "ULTRA AC10"
      m_iClass 0
      m_sWeaponModuleId "ULTRA_AC10"
-     m_sPrefab "{BFAA0B54A7711AB2}Prefabs/Vehicles/Mech/Weapons/MW4/ULTRA_AC10.et"
+     m_sPrefab "{F998FAB87BB69B8B}Prefabs/Vehicles/Mech/Weapons/OmniForge/OF_106.et"
      m_fWeightTons 0
      m_fSwapTime 3
     }
@@ -329,7 +325,7 @@ Vehicle {
      m_sLabel "LBX AC10"
      m_iClass 0
      m_sWeaponModuleId "LBX_AC10"
-     m_sPrefab "{BFAA0BB9A7711BE9}Prefabs/Vehicles/Mech/Weapons/MW4/LBX_AC10.et"
+     m_sPrefab "{9DB37DF4DC2A7B70}Prefabs/Vehicles/Mech/Weapons/OmniForge/OF_107.et"
      m_fWeightTons 0
      m_fSwapTime 3
     }
@@ -338,7 +334,7 @@ Vehicle {
      m_sLabel "GAUSS RIFLE"
      m_iClass 0
      m_sWeaponModuleId "GAUSS_RIFLE"
-     m_sPrefab "{BFAA0C1EA7711D20}Prefabs/Vehicles/Mech/Weapons/MW4/GAUSS_RIFLE.et"
+     m_sPrefab "{AC355B47FB6FF508}Prefabs/Vehicles/Mech/Weapons/OmniForge/OF_108.et"
      m_fWeightTons 0
      m_fSwapTime 3
     }
@@ -347,7 +343,7 @@ Vehicle {
      m_sLabel "LIGHT GAUSS"
      m_iClass 0
      m_sWeaponModuleId "LIGHT_GAUSS"
-     m_sPrefab "{BFAA0C83A7711E57}Prefabs/Vehicles/Mech/Weapons/MW4/LIGHT_GAUSS.et"
+     m_sPrefab "{CA15C4A8C48E162F}Prefabs/Vehicles/Mech/Weapons/OmniForge/OF_109.et"
      m_fWeightTons 0
      m_fSwapTime 3
     }
@@ -356,7 +352,7 @@ Vehicle {
      m_sLabel "HEAVY GAUSS"
      m_iClass 0
      m_sWeaponModuleId "HEAVY_GAUSS"
-     m_sPrefab "{BFAA0CE8A7711F8E}Prefabs/Vehicles/Mech/Weapons/MW4/HEAVY_GAUSS.et"
+     m_sPrefab "{7AAE527D711327D8}Prefabs/Vehicles/Mech/Weapons/OmniForge/OF_110.et"
      m_fWeightTons 0
      m_fSwapTime 3
     }
@@ -365,7 +361,7 @@ Vehicle {
      m_sLabel "SRM2"
      m_iClass 0
      m_sWeaponModuleId "SRM2"
-     m_sPrefab "{BFAA0D4DA77120C5}Prefabs/Vehicles/Mech/Weapons/MW4/SRM2.et"
+     m_sPrefab "{ACE6402CE1447268}Prefabs/Vehicles/Mech/Weapons/OmniForge/OF_111.et"
      m_fWeightTons 0
      m_fSwapTime 3
     }
@@ -374,7 +370,7 @@ Vehicle {
      m_sLabel "SRM4"
      m_iClass 0
      m_sWeaponModuleId "SRM4"
-     m_sPrefab "{BFAA0DB2A77121FC}Prefabs/Vehicles/Mech/Weapons/MW4/SRM4.et"
+     m_sPrefab "{765B768F1662CB49}Prefabs/Vehicles/Mech/Weapons/OmniForge/OF_112.et"
      m_fWeightTons 0
      m_fSwapTime 3
     }
@@ -383,7 +379,7 @@ Vehicle {
      m_sLabel "SRM6"
      m_iClass 0
      m_sWeaponModuleId "SRM6"
-     m_sPrefab "{BFAA0E17A7712333}Prefabs/Vehicles/Mech/Weapons/MW4/SRM6.et"
+     m_sPrefab "{42DD848ADB58CFE2}Prefabs/Vehicles/Mech/Weapons/OmniForge/OF_113.et"
      m_fWeightTons 0
      m_fSwapTime 3
     }
@@ -392,7 +388,7 @@ Vehicle {
      m_sLabel "STREAK SRM2"
      m_iClass 0
      m_sWeaponModuleId "STREAK_SRM2"
-     m_sPrefab "{BFAA0E7CA771246A}Prefabs/Vehicles/Mech/Weapons/MW4/STREAK_SRM2.et"
+     m_sPrefab "{DCD9F2FA9271188F}Prefabs/Vehicles/Mech/Weapons/OmniForge/OF_114.et"
      m_fWeightTons 0
      m_fSwapTime 3
     }
@@ -401,7 +397,7 @@ Vehicle {
      m_sLabel "STREAK SRM4"
      m_iClass 0
      m_sWeaponModuleId "STREAK_SRM4"
-     m_sPrefab "{BFAA0EE1A77125A1}Prefabs/Vehicles/Mech/Weapons/MW4/STREAK_SRM4.et"
+     m_sPrefab "{214792F19DF193B6}Prefabs/Vehicles/Mech/Weapons/OmniForge/OF_115.et"
      m_fWeightTons 0
      m_fSwapTime 3
     }
@@ -410,7 +406,7 @@ Vehicle {
      m_sLabel "STREAK SRM6"
      m_iClass 0
      m_sWeaponModuleId "STREAK_SRM6"
-     m_sPrefab "{BFAA0F46A77126D8}Prefabs/Vehicles/Mech/Weapons/MW4/STREAK_SRM6.et"
+     m_sPrefab "{B2902833358E5807}Prefabs/Vehicles/Mech/Weapons/OmniForge/OF_116.et"
      m_fWeightTons 0
      m_fSwapTime 3
     }
@@ -419,7 +415,7 @@ Vehicle {
      m_sLabel "ARROW IV"
      m_iClass 0
      m_sWeaponModuleId "ARROW_IV"
-     m_sPrefab "{BFAA0FABA771280F}Prefabs/Vehicles/Mech/Weapons/MW4/ARROW_IV.et"
+     m_sPrefab "{FAFB914FA6AA84CC}Prefabs/Vehicles/Mech/Weapons/OmniForge/OF_117.et"
      m_fWeightTons 0
      m_fSwapTime 3
     }
@@ -428,7 +424,7 @@ Vehicle {
      m_sLabel "PPC"
      m_iClass 0
      m_sWeaponModuleId "PPC"
-     m_sPrefab "{BFAA082CA77110FA}Prefabs/Vehicles/Mech/Weapons/MW4/PPC.et"
+     m_sPrefab "{F3BAB2D2CE59EDBD}Prefabs/Vehicles/Mech/Weapons/OmniForge/OF_118.et"
      m_fWeightTons 0
      m_fSwapTime 3
     }
@@ -437,9 +433,45 @@ Vehicle {
      m_sLabel "ER PPC"
      m_iClass 0
      m_sWeaponModuleId "ER_PPC"
-     m_sPrefab "{BFAA0891A7711231}Prefabs/Vehicles/Mech/Weapons/MW4/ER_PPC.et"
+     m_sPrefab "{FE9D06E86924F6CF}Prefabs/Vehicles/Mech/Weapons/OmniForge/OF_119.et"
      m_fWeightTons 0
      m_fSwapTime 3
+    }
+    BFA_MechModuleDefinition "{83BB54F2C0D02124}" {
+     m_iId 16
+     m_sLabel "LRM-5"
+     m_iClass 0
+     m_sWeaponModuleId "LRM5"
+     m_sPrefab "{A646E0B096091712}Prefabs/Vehicles/Mech/Weapons/OmniForge/OF_8.et"
+     m_fWeightTons 0
+     m_fSwapTime 4
+    }
+    BFA_MechModuleDefinition "{FA684C4663C41F5C}" {
+     m_iId 17
+     m_sLabel "LRM-10"
+     m_iClass 0
+     m_sWeaponModuleId "LRM10"
+     m_sPrefab "{88710E78497D4D56}Prefabs/Vehicles/Mech/Weapons/OmniForge/OF_9.et"
+     m_fWeightTons 0
+     m_fSwapTime 4
+    }
+    BFA_MechModuleDefinition "{CC3746FDA54F1B98}" {
+     m_iId 18
+     m_sLabel "LRM-15"
+     m_iClass 0
+     m_sWeaponModuleId "LRM15"
+     m_sPrefab "{1171087B7D0FFC96}Prefabs/Vehicles/Mech/Weapons/OmniForge/OF_10.et"
+     m_fWeightTons 0
+     m_fSwapTime 4
+    }
+    BFA_MechModuleDefinition "{C86DCB9A5AF8B309}" {
+     m_iId 19
+     m_sLabel "LRM-20"
+     m_iClass 0
+     m_sWeaponModuleId "LRM20"
+     m_sPrefab "{4F9A252C30708613}Prefabs/Vehicles/Mech/Weapons/OmniForge/OF_11.et"
+     m_fWeightTons 0
+     m_fSwapTime 4
     }
    }
    m_sSwapStation "DRIVER"
@@ -675,8 +707,33 @@ Vehicle {
    Geometries {
     PhysicsBoxGeometry BodyCollider {
      LayerPreset "Vehicle"
-     Offset 0 0.5 0
-     Extents 2.5 2.5 3.5
+     Offset 0 0.65 -0.07
+     Extents 2.26 1.76 3.18
+    }
+    PhysicsBoxGeometry CrewCab {
+     LayerPreset "Vehicle"
+     Offset 0 2.12 -0.22
+     Extents 1.82 1.13 2.32
+    }
+    PhysicsBoxGeometry ShoulderL {
+     LayerPreset "Vehicle"
+     Offset -1.71 1.82 -0.177
+     Extents 1.19 0.604 1.87
+    }
+    PhysicsBoxGeometry PodL {
+     LayerPreset "Vehicle"
+     Offset -1.77 1.04 0.04
+     Extents 0.8 1.06 1.82
+    }
+    PhysicsBoxGeometry ShoulderR {
+     LayerPreset "Vehicle"
+     Offset 1.71 1.82 -0.177
+     Extents 1.19 0.604 1.87
+    }
+    PhysicsBoxGeometry PodR {
+     LayerPreset "Vehicle"
+     Offset 1.77 1.04 0.04
+     Extents 0.8 1.06 1.82
     }
    }
   }
@@ -718,7 +775,7 @@ Vehicle {
      SwitchSeatAction SCR_SwitchSeatAction "{6AA82E28A05F6412}" {
      }
      PassengerPositionInfo EntitySlotInfo "{A1CB25848A3D93A8}" {
-      Offset 0 2.46 0
+      Offset 0 1.43 0
      }
      SkipCharacterDoorAnimationsFromSeat 1
      EjectUnconsciousAndDeadCharacters 1
@@ -833,31 +890,31 @@ Vehicle {
   SlotManagerComponent "{6AA82E28A05F65CD}" {
    Slots {
     EntitySlotInfo MountHP_1 {
-     Offset 0.6482 1.1336 0
+     Offset 1.54 2.32 0.19
      MergePhysics 0
      Prefab "{C20261028C0DE001}Prefabs/Vehicles/Mech/Mech_Parts/CGS_HardpointMount_Damage.et"
      DisablePhysicsInteraction 1
     }
     EntitySlotInfo MountHP_3 {
-     Offset 0.0037 0.6805 -1.4367
+     Offset 0 3.01 -0.79
      MergePhysics 0
      Prefab "{C20261028C0DE001}Prefabs/Vehicles/Mech/Mech_Parts/CGS_HardpointMount_Damage.et"
      DisablePhysicsInteraction 1
     }
     EntitySlotInfo Arm_L {
-     Offset -1.4989 0.7953 -0.4025
+     Offset -1.77 0.88 1.132
      MergePhysics 0
      Prefab "{A0281028ABCD0501}Prefabs/Vehicles/Mech/Mech_Parts/CGS_ArmMount_Test_Left.et"
      DisablePhysicsInteraction 1
     }
     EntitySlotInfo Arm_R {
-     Offset 1.5118 0.8039 -0.4025
+     Offset 1.77 0.88 1.132
      MergePhysics 0
      Prefab "{A0281028ABCD0502}Prefabs/Vehicles/Mech/Mech_Parts/CGS_ArmMount_Test_Right.et"
      DisablePhysicsInteraction 1
     }
     EntitySlotInfo Cockpit {
-     Offset 0 2.46 0
+     Offset 0 1.43 0
      MergePhysics 0
      Prefab "{483AC86FA43CE5EB}Common/Models/FlightDeck/FD_Warden_Line.et"
      DisablePhysicsInteraction 1
@@ -865,18 +922,18 @@ Vehicle {
     EntitySlotInfo Torso {
      MergePhysics 0
      DisablePhysicsInteraction 1
-     Prefab "{C628000000020103}Prefabs/Vehicles/Mech/Mech_Parts/Torso_Medium.et"
+     Prefab "{E09D57684B299292}Common/Models/MediumFleet/MF_Line.et"
     }
     EntitySlotInfo Leg_R1 {
-     Offset 0.8214 -0.8656 0.3085
+     Offset 1.041 -0.802 0.34
      MergePhysics 0
-     Prefab "{ECC40896C6FE4B77}Prefabs/Vehicles/Mech/Mech_Parts/Med_Mech_Leg_Right.et"
+     Prefab "{D29DC02118D04C7B}Prefabs/Vehicles/Mech/Mech_Parts/Legs/MF_Warden_Leg.et"
      DisablePhysicsInteraction 1
     }
     EntitySlotInfo Leg_L1 {
-     Offset -0.7886 -0.7234 0.3735
+     Offset -1.041 -0.802 0.34
      MergePhysics 0
-     Prefab "{ECC40896C6FE4B77}Prefabs/Vehicles/Mech/Mech_Parts/Med_Mech_Leg_Right.et"
+     Prefab "{D29DC02118D04C7B}Prefabs/Vehicles/Mech/Mech_Parts/Legs/MF_Warden_Leg.et"
      DisablePhysicsInteraction 1
     }
     EntitySlotInfo Hip {
@@ -886,11 +943,11 @@ Vehicle {
     }
     EntitySlotInfo Right_Arm_Mount {
      Offset 0.882 0.4179 -0.4025
-     Prefab "{284CF67ECBD5978E}Prefabs/Vehicles/Mech/Mech_Parts/Right_Arm_Mount.et"
+     Prefab "{E8A100000000B133}Prefabs/Vehicles/Mech/Weapons/Boss/Warlord_Blank_AimPivot.et"
     }
     EntitySlotInfo Las_Cannon_Arm {
      Offset -0.8961 0.4898 -0.4025
-     Prefab "{7B0F048CEF6B4439}Prefabs/Vehicles/Mech/Mech_Parts/Las_Cannon_Arm.et"
+     Prefab "{E8A100000000B133}Prefabs/Vehicles/Mech/Weapons/Boss/Warlord_Blank_AimPivot.et"
     }
     EntitySlotInfo Exhust {
      Offset -0.2859 0.6321 -0.7401

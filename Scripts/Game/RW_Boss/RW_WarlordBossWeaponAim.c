@@ -118,3 +118,55 @@ class RW_WarlordBossAutocannon : BFA_MechAutocannonModuleComponent
         direction = toAim;
     }
 }
+
+// These two slotted guns are outside the player mount table. Resolve the
+// driver's current visible enemy independently for each offset muzzle.
+[ComponentEditorProps(category: "Reforger Warfare/Boss", description: "War Lord top siege cannon")]
+class RW_WarlordSiegeCannonClass : CGS_Titan_CannonClass
+{
+}
+
+class RW_WarlordSiegeCannon : CGS_Titan_Cannon
+{
+    protected vector m_vSiegePoint;
+
+    // The battery already selected a live driver target. Check the actual
+    // muzzle and firing arc before spending a round or starting a cooldown.
+    bool FireAtDriverTarget(IEntity target, vector point, RW_WarlordGMDirectorComponent director)
+    {
+        if (!Replication.IsServer() || !m_pMechOwner || !target || !m_bFireAtAimPoint)
+            return false;
+
+        vector forward;
+        vector start = GetMuzzleRaw(forward, false);
+        if (!RW_WarlordCoverVisibility.IsClear(m_pMechOwner, GetOwner(), start, point, target))
+            return false;
+
+        if (director)
+            point = director.AddAimError(point, start, GetModuleTimeMs() * 0.001, m_iHardpointIndex);
+        vector delta = point - start;
+        if (delta.LengthSq() < 0.01)
+            return false;
+
+        delta.Normalize();
+        float angle = Math.Acos(Math.Clamp(vector.Dot(delta, forward), -1, 1)) * Math.RAD2DEG;
+        if (angle > m_fMaxAimCorrection)
+            return false;
+
+        m_vSiegePoint = point;
+        int before = GetShotsFired();
+        ServerTriggerDown(null);
+        ServerTriggerUp(null);
+        return GetShotsFired() > before;
+    }
+
+    override protected void ApplyFireAtAimPoint(vector start, inout vector direction)
+    {
+        vector delta = m_vSiegePoint - start;
+        if (delta.LengthSq() > 0.01)
+        {
+            delta.Normalize();
+            direction = delta;
+        }
+    }
+}

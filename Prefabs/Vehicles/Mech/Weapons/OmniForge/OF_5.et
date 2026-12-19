@@ -1,0 +1,18 @@
+GenericEntity : "{30C768727C5E0C67}Prefabs/Vehicles/Mech/Mech_Parts/Target_Designator.et" {
+ ID "9E5A94A8DE29FE0C"
+ components {
+  MeshObject "{EEEA7860B126A622}" {
+   Object "{0F386F5424A2850F}Common/Models/OmniForge/OF_5.xob"
+  }
+  CGS_TargetDesignator "{BD824EE64AE6C0C4}" {
+   m_FX BFA_MechWeaponFX "{05FAA1A44D2385B1}" {
+    m_sSoundProject "{8B7D7D9A72F30BAD}Sounds/SampleMech.acp"
+    m_sFireSoundEvent "SOUND_MECH_SERVO_3"
+   }
+   m_MuzzlePoint PointInfo "{D064BC02D00D57EA}" {
+    Offset 0 0 0.7674
+   }
+  }
+ }
+ scale 1
+}

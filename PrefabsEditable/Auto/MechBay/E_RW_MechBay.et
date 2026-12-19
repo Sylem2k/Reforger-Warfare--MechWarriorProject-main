@@ -21,7 +21,7 @@ GenericEntity : "{95039F3CB89CB4B2}Prefabs/Structures/MechBay/RW_MechBay.et" {
    m_aEntries {
     SCR_BasePreviewEntry "{F1A6E20D202601AF}" {
      m_iParentID -1
-     m_Mesh "{102855E4AA84B807}Common/Models/Mech_Bay/Mech Bay.xob"
+     m_Mesh "{3C7D62E775AC5140}Common/Models/Mech-Bay/mechbay_w_LODs.xob"
      m_Flags EDITABLE
      m_Shape MESH
      m_iPivotID ""

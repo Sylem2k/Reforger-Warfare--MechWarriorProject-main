@@ -1,0 +1,58 @@
+Vehicle : "{431525BE9AD0C40B}Prefabs/Vehicles/Mech/Frames/Light/Light_Mech_Frame_Hover.et" {
+ ID "AF986172C18680F8"
+ components {
+  CGS_MechBrainComponent "{6AB64C9540338D83}" {
+   m_bEnabled 1
+   m_bDrive 1
+   m_bGunners 1
+   m_eMode HUNT
+   m_sFaction "USSR"
+   m_bCompanionEnabled 0
+   m_eFireMode FIRE_AT_WILL
+   m_bFollowGroupMode 0
+   m_fPatrolRadius 95
+   m_fPatrolPause 4
+   m_fHuntRadius 480
+   m_fLeash 630
+  }
+  BFA_MechAICrewComponent "{6AB64C954031B873}" {
+   m_bFireAllGroups 1
+  }
+  BFA_MechHardpointComponent "{6AB64C954031B803}" {
+   m_aHardpoints {
+    BFA_MechHardpointDefinition "{6AB64C954031B81C}" {
+     m_iDefaultModuleId 102
+    }
+    BFA_MechHardpointDefinition "{6AB64C954031B816}" {
+     m_iDefaultModuleId 0
+    }
+    BFA_MechHardpointDefinition "{6AB64C954031B811}" {
+     m_iDefaultModuleId 11
+    }
+    BFA_MechHardpointDefinition "{6AB64C954031FCC9}" {
+     m_iDefaultModuleId 112
+    }
+    BFA_MechHardpointDefinition "{6AB64C954031FCF4}" {
+     m_iDefaultModuleId 111
+    }
+   }
+  }
+  RW_MechFrameComponent "{6AB64C9540338D90}" {
+   m_sFrameName "Hamer - Kite"
+  }
+  SCR_EditableVehicleComponent "{3F6971F8D86688C6}" {
+   m_UIInfo SCR_EditableVehicleUIInfo "{6AB64C95403233AB}" {
+    Name "OPFOR Hamer - Kite"
+    Description "Light Hover / HUNT / AC5, Medium Laser, SRM4, SRM2"
+    IconSetName "USSR"
+    m_sFaction "USSR"
+    m_aAutoLabels {
+     FACTION_USSR SIZE_M
+    }
+   }
+  }
+  SCR_VehicleFactionAffiliationComponent "{6AB64C9540323344}" {
+   "faction affiliation" "USSR"
+  }
+ }
+}

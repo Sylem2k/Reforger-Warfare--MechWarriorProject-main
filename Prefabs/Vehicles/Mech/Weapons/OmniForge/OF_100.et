@@ -1,0 +1,14 @@
+GenericEntity : "{BFAA08F6A7711368}Prefabs/Vehicles/Mech/Weapons/MW4/MACHINE_GUN.et" {
+ ID "C216016DFB84DA3A"
+ components {
+  MeshObject "{65343E93B3B73516}" {
+   Object "{8CCB6ADA1CA0EE99}Common/Models/OmniForge/OF_100.xob"
+  }
+  BFA_MechAutocannonModuleComponent "{0F7D60594254EA2D}" {
+   m_MuzzlePoint PointInfo "{6A9623AF4312783D}" {
+    Offset 0 0 1.47371
+   }
+  }
+ }
+ scale 1
+}

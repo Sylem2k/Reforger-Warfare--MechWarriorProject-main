@@ -1,0 +1,67 @@
+Vehicle : "{7D74221909EB7DEA}Prefabs/Vehicles/Mech/Frames/Heavy/Heavy_Judiciar_Gun_Hover.et" {
+ ID "01E406AAD1073C0F"
+ components {
+  CGS_MechBrainComponent "{6AB64D2E71215C0F}" {
+   m_bEnabled 1
+   m_bDrive 1
+   m_bGunners 1
+   m_eMode HUNT
+   m_sFaction "USSR"
+   m_bCompanionEnabled 0
+   m_eFireMode FIRE_AT_WILL
+   m_bFollowGroupMode 0
+   m_fPatrolRadius 95
+   m_fPatrolPause 4
+   m_fHuntRadius 660
+   m_fLeash 860
+  }
+  BFA_MechAICrewComponent "{6AB64D2E7122EB64}" {
+   m_bFireAllGroups 1
+  }
+  BFA_MechHardpointComponent "{6AB64D2E7122EB71}" {
+   m_aHardpoints {
+    BFA_MechHardpointDefinition "{6AB64D2E7122EB74}" {
+     m_iDefaultModuleId 119
+    }
+    BFA_MechHardpointDefinition "{6AB64D2E7122EB42}" {
+     m_iDefaultModuleId 0
+    }
+    BFA_MechHardpointDefinition "{6AB64D2E7122EB40}" {
+     m_iDefaultModuleId 15
+    }
+    BFA_MechHardpointDefinition "{6AB64D2E7122EB47}" {
+     m_iDefaultModuleId 113
+    }
+    BFA_MechHardpointDefinition "{6AB64D2E71215CAA}" {
+     m_iDefaultModuleId 113
+    }
+    BFA_MechHardpointDefinition "{6AB64D2E71215CA8}" {
+     m_iDefaultModuleId 101
+    }
+    BFA_MechHardpointDefinition "{6AB64D2E71215CB6}" {
+     m_iDefaultModuleId 0
+    }
+    BFA_MechHardpointDefinition "{6AB64D2E71215CB4}" {
+     m_iDefaultModuleId 17
+    }
+   }
+  }
+  RW_MechFrameComponent "{6AB64D2E71215C21}" {
+   m_sFrameName "Judiciar - Tempest"
+  }
+  SCR_EditableVehicleComponent "{E50100000000006E}" {
+   m_UIInfo SCR_EditableVehicleUIInfo "{6AB64D2E71215DFA}" {
+    Name "OPFOR Judiciar - Tempest"
+    Description "Heavy Hover / HUNT / ER PPC, ER Medium Laser, SRM6, SRM6, AC2, Small Pulse Laser"
+    IconSetName "USSR"
+    m_sFaction "USSR"
+    m_aAutoLabels {
+     FACTION_USSR SIZE_M
+    }
+   }
+  }
+  SCR_VehicleFactionAffiliationComponent "{6AB64D2E71215D90}" {
+   "faction affiliation" "USSR"
+  }
+ }
+}

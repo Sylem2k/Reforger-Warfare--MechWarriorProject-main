@@ -1,0 +1,14 @@
+GenericEntity : "{BFAA0BB9A7711BE9}Prefabs/Vehicles/Mech/Weapons/MW4/LBX_AC10.et" {
+ ID "9DB37DF4DC2A7B70"
+ components {
+  MeshObject "{65343E93B3B73516}" {
+   Object "{B4CA5F17E572FB7F}Common/Models/OmniForge/OF_107.xob"
+  }
+  RW_LBXAutocannon "{0F7D60594254EA2D}" {
+   m_MuzzlePoint PointInfo "{6A9623AF4312783D}" {
+    Offset 0 0 1.7984
+   }
+  }
+ }
+ scale 1
+}

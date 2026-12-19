@@ -1,0 +1,14 @@
+GenericEntity : "{BFAA0CE8A7711F8E}Prefabs/Vehicles/Mech/Weapons/MW4/HEAVY_GAUSS.et" {
+ ID "7AAE527D711327D8"
+ components {
+  MeshObject "{65343E93B3B73516}" {
+   Object "{26F67700759A2779}Common/Models/OmniForge/OF_110.xob"
+  }
+  RW_GaussWeapon "{0F7D60594254EA2D}" {
+   m_MuzzlePoint PointInfo "{6A9623AF4312783D}" {
+    Offset 0 0 2.6488
+   }
+  }
+ }
+ scale 1
+}

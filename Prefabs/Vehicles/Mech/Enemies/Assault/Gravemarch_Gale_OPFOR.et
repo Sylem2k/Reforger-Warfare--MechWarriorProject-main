@@ -1,0 +1,76 @@
+Vehicle : "{9C2752184FA09715}Prefabs/Vehicles/Mech/Frames/Assassult/Assault_Gravemarch_Gun_Hover.et" {
+ ID "71B7837FCAE15BCB"
+ components {
+  CGS_MechBrainComponent "{6AB64C9524CDE06F}" {
+   m_bEnabled 1
+   m_bDrive 1
+   m_bGunners 1
+   m_eMode HUNT
+   m_sFaction "USSR"
+   m_bCompanionEnabled 0
+   m_eFireMode FIRE_AT_WILL
+   m_bFollowGroupMode 0
+   m_fPatrolRadius 95
+   m_fPatrolPause 4
+   m_fHuntRadius 750
+   m_fLeash 975
+  }
+  BFA_MechAICrewComponent "{6AB64C9524CD040D}" {
+   m_bFireAllGroups 1
+  }
+  BFA_MechHardpointComponent "{6AB64C9524CD0410}" {
+   m_aHardpoints {
+    BFA_MechHardpointDefinition "{6AB64C9524CD0413}" {
+     m_iDefaultModuleId 118
+    }
+    BFA_MechHardpointDefinition "{6AB64C9524CD0464}" {
+     m_iDefaultModuleId 0
+    }
+    BFA_MechHardpointDefinition "{6AB64C9524CD0461}" {
+     m_iDefaultModuleId 118
+    }
+    BFA_MechHardpointDefinition "{6AB64C9524CD0463}" {
+     m_iDefaultModuleId 113
+    }
+    BFA_MechHardpointDefinition "{6AB64C9524CD046D}" {
+     m_iDefaultModuleId 113
+    }
+    BFA_MechHardpointDefinition "{6AB64C9524CD046F}" {
+     m_iDefaultModuleId 102
+    }
+    BFA_MechHardpointDefinition "{6AB64C9524CDEF86}" {
+     m_iDefaultModuleId 100
+    }
+    BFA_MechHardpointDefinition "{6AB64C9524CDEF8B}" {
+     m_iDefaultModuleId 100
+    }
+    BFA_MechHardpointDefinition "{6AB64C9524CDEF8D}" {
+     m_iDefaultModuleId 15
+    }
+    BFA_MechHardpointDefinition "{6AB64C9524CDEF8F}" {
+     m_iDefaultModuleId 15
+    }
+    BFA_MechHardpointDefinition "{6AB64C9524CDEFB1}" {
+     m_iDefaultModuleId 8
+    }
+   }
+  }
+  RW_MechFrameComponent "{6AB64C9524CDE023}" {
+   m_sFrameName "Gravemarch - Gale"
+  }
+  SCR_EditableVehicleComponent "{E503000000000077}" {
+   m_UIInfo SCR_EditableVehicleUIInfo "{6AB64C9524CDE0F6}" {
+    Name "OPFOR Gravemarch - Gale"
+    Description "Assault Hover / HUNT / PPC, PPC, SRM6, SRM6, AC5, MACHINE GUN, MACHINE GUN, ER Medium Laser, ER Medium Laser, LRM-5"
+    IconSetName "USSR"
+    m_sFaction "USSR"
+    m_aAutoLabels {
+     FACTION_USSR SIZE_M
+    }
+   }
+  }
+  SCR_VehicleFactionAffiliationComponent "{6AB64C9524CDE093}" {
+   "faction affiliation" "USSR"
+  }
+ }
+}

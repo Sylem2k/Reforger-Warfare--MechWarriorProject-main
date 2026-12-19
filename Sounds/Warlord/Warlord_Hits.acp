@@ -1,7 +1,7 @@
 AudioClass {
  sounds {
-  SoundClass "7179" {
-   id 7179
+  SoundClass "317449" {
+   id 317449
    name "SOUND_WARLORD_IMPACT_ENERGY"
    comment "Warlord original Energy Impact"
    version 5
@@ -11,18 +11,18 @@ AudioClass {
     ConnectionsClass "con:64" {
      id 64
      links {
-      ConnectionClass "3092:65" {
-       id 3092
+      ConnectionClass "320530:65" {
+       id 320530
        port 65
       }
      }
     }
    }
    outState 8203
-   outStatePort 79881
+   outStatePort 9223
   }
-  SoundClass "7180" {
-   id 7180
+  SoundClass "318473" {
+   id 318473
    name "SOUND_WARLORD_IMPACT_KINETIC"
    comment "Warlord original Kinetic Impact"
    version 5
@@ -32,15 +32,15 @@ AudioClass {
     ConnectionsClass "con:64" {
      id 64
      links {
-      ConnectionClass "3093:65" {
-       id 3093
+      ConnectionClass "321554:65" {
+       id 321554
        port 65
       }
      }
     }
    }
    outState 8203
-   outStatePort 79882
+   outStatePort 9223
   }
  }
  mixers {
@@ -53,20 +53,15 @@ AudioClass {
    ctl 0 -24
    res "{B764D803219C775E}Sounds/FinalMix.afm"
    ins {
-    ConnectionsClass "con:79881" {
-     id 79881
+    ConnectionsClass "con:9223" {
+     id 9223
      links {
-      ConnectionClass "7179:65" {
-       id 7179
+      ConnectionClass "317449:65" {
+       id 317449
        port 65
       }
-     }
-    }
-    ConnectionsClass "con:79882" {
-     id 79882
-     links {
-      ConnectionClass "7180:65" {
-       id 7180
+      ConnectionClass "318473:65" {
+       id 318473
        port 65
       }
      }
@@ -81,8 +76,8 @@ AudioClass {
   }
  }
  shaders {
-  ShaderClass "3092" {
-   id 3092
+  ShaderClass "320530" {
+   id 320530
    name "Shader Energy Impact"
    version 5
    tl 241.818 354.182
@@ -90,8 +85,8 @@ AudioClass {
     ConnectionsClass "con:0" {
      id 0
      links {
-      ConnectionClass "5150:65" {
-       id 5150
+      ConnectionClass "328732:65" {
+       id 328732
        port 65
       }
      }
@@ -99,8 +94,8 @@ AudioClass {
     ConnectionsClass "con:1" {
      id 1
      links {
-      ConnectionClass "4117:65" {
-       id 4117
+      ConnectionClass "322579:65" {
+       id 322579
        port 65
       }
      }
@@ -108,8 +103,8 @@ AudioClass {
     ConnectionsClass "con:2" {
      id 2
      links {
-      ConnectionClass "6167:65" {
-       id 6167
+      ConnectionClass "324629:65" {
+       id 324629
        port 65
       }
      }
@@ -117,8 +112,8 @@ AudioClass {
     ConnectionsClass "con:64" {
      id 64
      links {
-      ConnectionClass "2054:65" {
-       id 2054
+      ConnectionClass "326660:65" {
+       id 326660
        port 65
       }
      }
@@ -128,8 +123,8 @@ AudioClass {
     7 0
    }
   }
-  ShaderClass "3093" {
-   id 3093
+  ShaderClass "321554" {
+   id 321554
    name "Shader Kinetic Impact"
    version 5
    tl 241.818 552.182
@@ -137,8 +132,8 @@ AudioClass {
     ConnectionsClass "con:0" {
      id 0
      links {
-      ConnectionClass "5151:65" {
-       id 5151
+      ConnectionClass "329756:65" {
+       id 329756
        port 65
       }
      }
@@ -146,8 +141,8 @@ AudioClass {
     ConnectionsClass "con:1" {
      id 1
      links {
-      ConnectionClass "4118:65" {
-       id 4118
+      ConnectionClass "323603:65" {
+       id 323603
        port 65
       }
      }
@@ -155,8 +150,8 @@ AudioClass {
     ConnectionsClass "con:2" {
      id 2
      links {
-      ConnectionClass "6168:65" {
-       id 6168
+      ConnectionClass "325653:65" {
+       id 325653
        port 65
       }
      }
@@ -164,8 +159,8 @@ AudioClass {
     ConnectionsClass "con:64" {
      id 64
      links {
-      ConnectionClass "2055:65" {
-       id 2055
+      ConnectionClass "327684:65" {
+       id 327684
        port 65
       }
      }
@@ -177,8 +172,8 @@ AudioClass {
   }
  }
  amplitudes {
-  AmplitudeClass "4117" {
-   id 4117
+  AmplitudeClass "322579" {
+   id 322579
    name "Amplitude Energy Impact"
    version 5
    tl 250 173
@@ -206,8 +201,8 @@ AudioClass {
     }
    }
   }
-  AmplitudeClass "4118" {
-   id 4118
+  AmplitudeClass "323603" {
+   id 323603
    name "Amplitude Kinetic Impact"
    version 5
    tl 250 371
@@ -237,15 +232,15 @@ AudioClass {
   }
  }
  frequency {
-  FrequencyClass "6167" {
-   id 6167
+  FrequencyClass "324629" {
+   id 324629
    name "Frequency Energy Impact"
    version 5
    tl 242.727 259.636
    enableDistanceAtt 1
   }
-  FrequencyClass "6168" {
-   id 6168
+  FrequencyClass "325653" {
+   id 325653
    name "Frequency Kinetic Impact"
    version 5
    tl 242.727 457.636
@@ -253,8 +248,8 @@ AudioClass {
   }
  }
  banks_local {
-  BankLocalClass "2054" {
-   id 2054
+  BankLocalClass "326660" {
+   id 326660
    name "Energy Impact"
    version 7
    tl 0 368
@@ -266,8 +261,8 @@ AudioClass {
     }
    }
   }
-  BankLocalClass "2055" {
-   id 2055
+  BankLocalClass "327684" {
+   id 327684
    name "Kinetic Impact"
    version 7
    tl 0 568
@@ -275,21 +270,21 @@ AudioClass {
    "Pitch variance" 0
    Samples {
     AudioBankSampleClass Sample {
-     Filename "{C6C54B57B6D9D103}Sounds/Warlord/Warlord_KineticImpact.wav"
+     Filename "{59B1C7F760E3236F}Sounds/Warlord/Warlord_KineticImpact.wav"
     }
    }
   }
  }
  spatialities {
-  SpatialityClass "5150" {
-   id 5150
+  SpatialityClass "328732" {
+   id 328732
    name "Spatiality Energy Impact"
    version 5
    tl 246 98.091
    spatialFactor 1
   }
-  SpatialityClass "5151" {
-   id 5151
+  SpatialityClass "329756" {
+   id 329756
    name "Spatiality Kinetic Impact"
    version 5
    tl 246 296.091

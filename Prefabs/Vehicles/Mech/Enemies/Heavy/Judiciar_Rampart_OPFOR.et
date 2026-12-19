@@ -1,0 +1,67 @@
+Vehicle : "{46545A48AD2732E6}Prefabs/Vehicles/Mech/Frames/Heavy/Heavy_Judiciar_Gun_Tracked.et" {
+ ID "76CA9624C0A87ABE"
+ components {
+  CGS_MechBrainComponent "{6AB64D2E68745B26}" {
+   m_bEnabled 1
+   m_bDrive 1
+   m_bGunners 1
+   m_eMode PATROL
+   m_sFaction "USSR"
+   m_bCompanionEnabled 0
+   m_eFireMode FIRE_AT_WILL
+   m_bFollowGroupMode 0
+   m_fPatrolRadius 70
+   m_fPatrolPause 4
+   m_fHuntRadius 660
+   m_fLeash 860
+  }
+  BFA_MechAICrewComponent "{6AB64D2E6874586C}" {
+   m_bFireAllGroups 1
+  }
+  BFA_MechHardpointComponent "{6AB64D2E68745878}" {
+   m_aHardpoints {
+    BFA_MechHardpointDefinition "{6AB64D2E6874587E}" {
+     m_iDefaultModuleId 104
+    }
+    BFA_MechHardpointDefinition "{6AB64D2E68745850}" {
+     m_iDefaultModuleId 0
+    }
+    BFA_MechHardpointDefinition "{6AB64D2E68745856}" {
+     m_iDefaultModuleId 13
+    }
+    BFA_MechHardpointDefinition "{6AB64D2E68745855}" {
+     m_iDefaultModuleId 111
+    }
+    BFA_MechHardpointDefinition "{6AB64D2E6874585B}" {
+     m_iDefaultModuleId 111
+    }
+    BFA_MechHardpointDefinition "{6AB64D2E68745859}" {
+     m_iDefaultModuleId 101
+    }
+    BFA_MechHardpointDefinition "{6AB64D2E687458A9}" {
+     m_iDefaultModuleId 0
+    }
+    BFA_MechHardpointDefinition "{6AB64D2E687458AC}" {
+     m_iDefaultModuleId 13
+    }
+   }
+  }
+  RW_MechFrameComponent "{6AB64D2E68745B38}" {
+   m_sFrameName "Judiciar - Rampart"
+  }
+  SCR_EditableVehicleComponent "{E50100000000006E}" {
+   m_UIInfo SCR_EditableVehicleUIInfo "{6AB64D2E68745B48}" {
+    Name "OPFOR Judiciar - Rampart"
+    Description "Heavy Tracked / PATROL / AC20, Medium Laser, SRM2, SRM2, AC2, Medium Laser"
+    IconSetName "USSR"
+    m_sFaction "USSR"
+    m_aAutoLabels {
+     FACTION_USSR SIZE_M
+    }
+   }
+  }
+  SCR_VehicleFactionAffiliationComponent "{6AB64D2E68745BA7}" {
+   "faction affiliation" "USSR"
+  }
+ }
+}

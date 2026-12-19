@@ -1,6 +1,9 @@
 GenericEntity : "{8942F09222374843}Prefabs/Vehicles/Mech/Core/Mech_Module_Base.et" {
  ID "BFAA0778A77115A6"
  components {
+  MeshObject "{65343E93B3B73516}" {
+   Object "{DB9BD4414764CA0E}Common/Models/OmniForge/OF_106.xob"
+  }
   RW_UltraAutocannon "{0F7D60594254EA2D}" {
    m_sModuleId "ULTRA_AC10"
    m_sDisplayName "Ultra AC/10 (Prototype)"
@@ -27,7 +30,7 @@ GenericEntity : "{8942F09222374843}Prefabs/Vehicles/Mech/Core/Mech_Module_Base.e
    m_Crosshair BFA_MechCrosshair "{6A9623AF75AD0095}" {
    }
    m_MuzzlePoint PointInfo "{6A9623AF4312783D}" {
-    Offset 0.0088 0.4332 0.4515
+    Offset 0 0 2.45121
    }
    m_fShotsPerMinute 160
    m_iMagazineSize 40
